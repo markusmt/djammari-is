@@ -45,6 +45,26 @@ Búðu ekkert til. Skilaðu JSON-lista, [] ef ekkert.
 """
 CHUNK = 900
 
+REGIONS = {
+    "Höfuðborgarsvæðið": ["reykjavík", "kópavog", "hafnarfj", "garðab", "mosfells", "seltjarnarn", "álftanes", "kjós"],
+    "Suðurnes": ["reykjanes", "keflavík", "njarðvík", "grindav", "sandgerð", "garð", "vogar"],
+    "Suðurland": ["selfoss", "hveragerð", "vestmannaey", "hella", "hvolsv", "höfn", "vík", "þorlákshöfn", "flúðir", "laugarvatn", "árborg", "eyrarbakk", "stokkseyr", "skaftafell", "kirkjubæjarkl"],
+    "Vesturland": ["akranes", "borgarnes", "stykkishólm", "grundarfj", "ólafsvík", "búðardal", "reykholt", "hellissand", "snæfellsnes"],
+    "Vestfirðir": ["ísafj", "bolungar", "patreksfj", "flateyri", "þingeyri", "súðavík", "hólmavík", "bíldudal"],
+    "Norðurland": ["akureyri", "dalvík", "húsavík", "siglufj", "sauðárkrók", "blönduós", "mývatn", "ólafsfj", "hvammstang", "laugar", "grenivík", "skagaströnd", "hofsós", "fjallabyggð", "varmahlíð"],
+    "Austurland": ["egilsstað", "seyðisfj", "neskaupst", "eskifj", "reyðarfj", "fáskrúðsfj", "djúpivog", "vopnafj", "höfn í", "borgarfj eystri", "stöðvarfj", "norðfj"],
+}
+
+
+def region(city: str) -> str:
+    c = city.lower()
+    if c.startswith("höfn"):
+        return "Suðurland"
+    for name, keys in REGIONS.items():
+        if any(k in c for k in keys):
+            return name
+    return "Víðar"
+
 
 def chunks(text: str):
     i = 0
@@ -193,7 +213,7 @@ def pick_featured(events, today: date):
 
 def card(e, today):
     meta = " · ".join(x for x in [e["time"], e["venue"], e["city"]] if x)
-    return f"""<article>
+    return f"""<article data-r="{html.escape(region(e['city']))}">
 <span class="cat">{html.escape(e['category'])}</span>
 <h3><a href="{html.escape(e['url'])}" rel="noopener nofollow" target="_blank">{html.escape(e['title'])}</a></h3>
 <p>{html.escape(e['blurb'])}</p>
@@ -222,6 +242,12 @@ def render(events, today: date):
         body.append(card(e, today))
     if body:
         groups.append(body)
+    counts = {}
+    for e in events:
+        counts[region(e["city"])] = counts.get(region(e["city"]), 0) + 1
+    order = list(REGIONS) + ["Víðar"]
+    pills = "".join(f'<button data-r="{html.escape(r)}">{html.escape(r)} ({counts[r]})</button>' for r in order if r in counts)
+    filt = f'<nav class="filt"><button data-r="" class="on">Allt landið ({len(events)})</button>{pills}</nav>' if counts else ""
     listing = "\n".join("\n".join(g) for g in groups) or "<p>Engir viðburðir fundust í bili.</p>"
     page = f"""<!doctype html>
 <html lang="is"><head><meta charset="utf-8">
@@ -238,12 +264,22 @@ a{{color:#ffd23f;text-decoration:none}} a:hover{{text-decoration:underline}}
 .day{{font-size:1.1rem;margin:1.6rem 0 .5rem;color:#ff7ac0;border-bottom:1px solid #3a3162}}
 article{{margin:0 0 1rem}} article h3{{margin:.1rem 0;font-size:1.1rem}} article p{{margin:.1rem 0}}
 .cat{{font-size:.7rem;background:#3a3162;border-radius:99px;padding:.1rem .6rem;color:#d6ccff}}
+.filt{{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1rem}}
+.filt button{{background:#2a2350;color:#d6ccff;border:1px solid #3a3162;border-radius:99px;padding:.3rem .8rem;font:inherit;font-size:.9rem;cursor:pointer}}
+.filt button.on{{background:#ff3d9a;color:#fff;border-color:#ff3d9a}}
 small{{color:#9f94d1}} footer{{color:#8479b5;font-size:.8rem;border-top:1px solid #3a3162;padding:1rem 0;margin-top:2rem}}
 </style></head><body>
 <header><h1>Djammari.is</h1><p>Hvað er um að vera á Íslandi – tónleikar, leikhús, fjölskylduskemmtun og djamm.</p></header>
 {feat_html}
+{filt}
 <main>{listing}</main>
 <footer>Upplýsingar eru sóttar af síðum staðanna og geta breyst – staðfestu alltaf hjá skipuleggjanda. Uppfært {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M')} UTC.</footer>
+<script>
+var bs=document.querySelectorAll(".filt button"),as=document.querySelectorAll("main article"),ds=document.querySelectorAll("main .day");
+bs.forEach(function(b){{b.onclick=function(){{var r=b.dataset.r;bs.forEach(function(x){{x.classList.toggle("on",x===b)}});
+as.forEach(function(a){{a.hidden=r&&a.dataset.r!==r}});
+ds.forEach(function(d){{var n=d.nextElementSibling,v=false;while(n&&n.tagName==="ARTICLE"){{if(!n.hidden)v=true;n=n.nextElementSibling}}d.hidden=!v}});}}}});
+</script>
 </body></html>"""
     SITE.mkdir(exist_ok=True)
     (SITE / "index.html").write_text(page, encoding="utf-8")
