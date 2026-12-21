@@ -1,0 +1,254 @@
+#!/usr/bin/env python3
+"""Sækir viðburði af síðum staða, dregur þá út með Gemini og býr til static vef í site/."""
+import hashlib
+import html
+import json
+import os
+import re
+import sys
+import time
+import urllib.request
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+from urllib.parse import urljoin
+
+ROOT = Path(__file__).parent
+EVENTS = ROOT / "data" / "events.json"
+PAGES = ROOT / "data" / "pages.json"
+FEATURED = ROOT / "data" / "featured.json"
+SITE = ROOT / "site"
+HORIZON_DAYS = int(os.environ.get("HORIZON_DAYS", "120"))
+MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.1-flash-lite")
+API_KEY = os.environ.get("GEMINI_API_KEY", "")
+UA = "Mozilla/5.0 (compatible; djammari.is-bot/1.0)"
+MAX_CHARS = 40000
+
+SOURCES = [
+    ("Harpa", "https://www.harpa.is/en/whats-on"),
+    ("Borgarleikhúsið", "https://www.borgarleikhus.is/syningar"),
+    ("Þjóðleikhúsið", "https://www.leikhusid.is/syningar"),
+    ("Menningarfélag Akureyrar", "https://menningarfelag.is/vidburdir/"),
+    ("Sinfóníuhljómsveit Íslands", "https://www.sinfonia.is/tonleikar"),
+    ("Tix.is", "https://tix.is/is/"),
+    ("Reykjavíkurborg", "https://reykjavik.is/vidburdir"),
+]
+
+CATEGORIES = ["tónlist", "leikhús", "bíó", "fjölskylda", "djamm", "íþróttir", "list", "annað"]
+
+PROMPT = """Í dag er {today}. Hér er texti af viðburðasíðu ({source}, {url}). Tenglar eru innan hornklofa á undan textanum þeirra.
+Dragðu út ALLA tilgreinda viðburði sem eru á Íslandi og hefjast {today} eða síðar. Sleppa föstum opnunartímum án dagsetningar.
+
+Fyrir hvern viðburð skilaðu:
+- title: titill á íslensku (haltu upprunalegu nafni verks/hljómsveitar)
+- date: YYYY-MM-DD (fyrsta dagsetning sem er í framtíð)
+- time: HH:MM eða ""
+- venue: staður
+- city: bær/borg
+- category: eitt af {cats}
+- url: tengill á viðburðinn úr textanum (nákvæmlega eins og hann er)
+- blurb: ein létt og jákvæð setning á íslensku (hámark 140 stafir) sem byggir AÐEINS á texta síðunnar
+
+Ekki búa neitt til. Ef ekkert fannst skilaðu []. Skilaðu JSON-lista.
+
+Texti:
+{text}
+"""
+
+
+def fetch_text(url: str) -> str:
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    raw = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "ignore")
+    raw = re.sub(r"(?s)<(script|style|svg|nav|footer|head)[^>]*>.*?</\1>", " ", raw)
+    raw = re.sub(r'<a [^>]*href="([^"]+)"[^>]*>', r" [\1] ", raw)
+    raw = re.sub(r"<[^>]+>", " ", raw)
+    return re.sub(r"\s+", " ", html.unescape(raw)).strip()
+
+
+def gemini(prompt: str):
+    body = json.dumps({
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.3},
+    }).encode()
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
+    for attempt in range(4):
+        try:
+            req = urllib.request.Request(
+                url, data=body, headers={"Content-Type": "application/json", "x-goog-api-key": API_KEY}
+            )
+            with urllib.request.urlopen(req, timeout=120) as r:
+                resp = json.load(r)
+            return json.loads(resp["candidates"][0]["content"]["parts"][0]["text"])
+        except Exception as e:
+            print(f"[viðvörun] gemini (tilraun {attempt + 1}): {e}", file=sys.stderr)
+            time.sleep(8 * (attempt + 1))
+    return None
+
+
+def event_id(title: str, day: str) -> str:
+    return hashlib.sha1(f"{title.lower()}|{day}".encode()).hexdigest()[:12]
+
+
+def valid(ev: dict, base: str, today: date, horizon: date):
+    try:
+        day = date.fromisoformat(ev["date"])
+    except Exception:
+        return None
+    title = (ev.get("title") or "").strip()
+    if not title or not (today <= day <= horizon):
+        return None
+    url = urljoin(base, (ev.get("url") or "").strip())
+    if not url.startswith("http"):
+        url = base
+    cat = ev.get("category") if ev.get("category") in CATEGORIES else "annað"
+    return {
+        "id": event_id(title, ev["date"]),
+        "title": title,
+        "date": ev["date"],
+        "time": (ev.get("time") or "").strip(),
+        "venue": (ev.get("venue") or "").strip(),
+        "city": (ev.get("city") or "").strip(),
+        "category": cat,
+        "url": url,
+        "blurb": (ev.get("blurb") or "").strip(),
+    }
+
+
+def collect(today: date):
+    horizon = today + timedelta(days=HORIZON_DAYS)
+    pages = json.loads(PAGES.read_text()) if PAGES.exists() else {}
+    old = json.loads(EVENTS.read_text()) if EVENTS.exists() else []
+    by_source = {}
+    for ev in old:
+        by_source.setdefault(ev["source"], []).append(ev)
+    for name, url in SOURCES:
+        try:
+            text = fetch_text(url)[:MAX_CHARS]
+        except Exception as e:
+            print(f"[viðvörun] {name}: {e}", file=sys.stderr)
+            continue
+        digest = hashlib.sha1(text.encode()).hexdigest()
+        if pages.get(url) == digest and name in by_source:
+            continue
+        if not API_KEY:
+            continue
+        out = gemini(PROMPT.format(today=today.isoformat(), source=name, url=url, cats=", ".join(CATEGORIES), text=text))
+        if not isinstance(out, list):
+            continue
+        evs = []
+        for raw in out:
+            ev = valid(raw, url, today, horizon) if isinstance(raw, dict) else None
+            if ev:
+                ev["source"] = name
+                evs.append(ev)
+        by_source[name] = evs
+        pages[url] = digest
+        print(f"{name}: {len(evs)} viðburðir")
+        time.sleep(4)
+    seen, merged = set(), []
+    for evs in by_source.values():
+        for ev in evs:
+            if ev["id"] in seen or date.fromisoformat(ev["date"]) < today:
+                continue
+            seen.add(ev["id"])
+            merged.append(ev)
+    merged.sort(key=lambda e: (e["date"], e["time"] or "99:99", e["title"]))
+    PAGES.write_text(json.dumps(pages, indent=1))
+    EVENTS.write_text(json.dumps(merged, ensure_ascii=False, indent=1))
+    return merged
+
+
+DAYS = ["mánudagur", "þriðjudagur", "miðvikudagur", "fimmtudagur", "föstudagur", "laugardagur", "sunnudagur"]
+MONTHS = ["janúar", "febrúar", "mars", "apríl", "maí", "júní", "júlí", "ágúst", "september", "október", "nóvember", "desember"]
+
+
+def day_label(d: date, today: date) -> str:
+    base = f"{DAYS[d.weekday()].capitalize()} {d.day}. {MONTHS[d.month - 1]}"
+    if d == today:
+        return f"Í dag – {base}"
+    if d == today + timedelta(days=1):
+        return f"Á morgun – {base}"
+    return base
+
+
+def pick_featured(events, today: date):
+    """Handvalinn eða greiddur viðburður í data/featured.json gengur fyrir; annars sjálfvirkt val."""
+    manual = json.loads(FEATURED.read_text()) if FEATURED.exists() else []
+    for f in manual:
+        if f.get("from", "0000-00-00") <= today.isoformat() <= f.get("until", "9999-12-31"):
+            return {**f, "sponsored": bool(f.get("sponsored"))}
+    week = [e for e in events if date.fromisoformat(e["date"]) <= today + timedelta(days=7)]
+    for e in week:
+        if e["category"] in ("tónlist", "djamm", "leikhús", "list"):
+            return {**e, "sponsored": False}
+    return {**week[0], "sponsored": False} if week else None
+
+
+def card(e, today):
+    meta = " · ".join(x for x in [e["time"], e["venue"], e["city"]] if x)
+    return f"""<article>
+<span class="cat">{html.escape(e['category'])}</span>
+<h3><a href="{html.escape(e['url'])}" rel="noopener nofollow" target="_blank">{html.escape(e['title'])}</a></h3>
+<p>{html.escape(e['blurb'])}</p>
+<small>{html.escape(meta)}</small>
+</article>"""
+
+
+def render(events, today: date):
+    feat = pick_featured(events, today)
+    feat_html = ""
+    if feat:
+        label = "Kynning · Viðburður vikunnar" if feat["sponsored"] else "Viðburður vikunnar"
+        d = date.fromisoformat(feat["date"]) if feat.get("date") else None
+        when = f"{day_label(d, today)}" if d else ""
+        meta = " · ".join(x for x in [when, feat.get("time", ""), feat.get("venue", "")] if x)
+        feat_html = f"""<section class="feat"><span class="label">{html.escape(label)}</span>
+<h2><a href="{html.escape(feat['url'])}" rel="noopener{' sponsored' if feat['sponsored'] else ' nofollow'}" target="_blank">{html.escape(feat['title'])}</a></h2>
+<p>{html.escape(feat.get('blurb', ''))}</p><small>{html.escape(meta)}</small></section>"""
+    groups, cur, body = [], None, []
+    for e in events:
+        if e["date"] != cur:
+            if body:
+                groups.append(body)
+            cur = e["date"]
+            body = [f"<h2 class=\"day\">{html.escape(day_label(date.fromisoformat(cur), today))}</h2>"]
+        body.append(card(e, today))
+    if body:
+        groups.append(body)
+    listing = "\n".join("\n".join(g) for g in groups) or "<p>Engir viðburðir fundust í bili.</p>"
+    page = f"""<!doctype html>
+<html lang="is"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Djammari.is – hvað er um að vera á Íslandi</title>
+<meta name="description" content="Tónleikar, leikhús, fjölskylduskemmtun og djamm á Íslandi, á einum stað.">
+<style>
+body{{background:#14102a;color:#f1ecff;font:17px/1.5 system-ui,sans-serif;max-width:760px;margin:0 auto;padding:1rem}}
+header{{border-bottom:3px solid #ff3d9a;margin-bottom:1.2rem}}
+h1{{font-size:2.2rem;margin:.4rem 0 0;color:#fff}} header p{{margin:.2rem 0 1rem;color:#b9aee6}}
+a{{color:#ffd23f;text-decoration:none}} a:hover{{text-decoration:underline}}
+.feat{{background:linear-gradient(135deg,#ff3d9a33,#6a3dff33);border:1px solid #ff3d9a;border-radius:10px;padding:1rem;margin-bottom:1.5rem}}
+.feat h2{{margin:.3rem 0}} .label{{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:#ff7ac0}}
+.day{{font-size:1.1rem;margin:1.6rem 0 .5rem;color:#ff7ac0;border-bottom:1px solid #3a3162}}
+article{{margin:0 0 1rem}} article h3{{margin:.1rem 0;font-size:1.1rem}} article p{{margin:.1rem 0}}
+.cat{{font-size:.7rem;background:#3a3162;border-radius:99px;padding:.1rem .6rem;color:#d6ccff}}
+small{{color:#9f94d1}} footer{{color:#8479b5;font-size:.8rem;border-top:1px solid #3a3162;padding:1rem 0;margin-top:2rem}}
+</style></head><body>
+<header><h1>Djammari.is</h1><p>Hvað er um að vera á Íslandi – tónleikar, leikhús, fjölskylduskemmtun og djamm.</p></header>
+{feat_html}
+<main>{listing}</main>
+<footer>Upplýsingar eru sóttar af síðum staðanna og geta breyst – staðfestu alltaf hjá skipuleggjanda. Uppfært {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M')} UTC.</footer>
+</body></html>"""
+    SITE.mkdir(exist_ok=True)
+    (SITE / "index.html").write_text(page, encoding="utf-8")
+    (SITE / "CNAME").write_text("djammari.is\n")
+
+
+def main():
+    EVENTS.parent.mkdir(exist_ok=True)
+    today = datetime.now(timezone(timedelta(0))).date()
+    events = collect(today)
+    render(events, today)
+    print(f"{len(events)} viðburðir samtals")
+
+
+if __name__ == "__main__":
+    main()
