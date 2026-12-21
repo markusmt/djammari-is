@@ -21,7 +21,7 @@ HORIZON_DAYS = int(os.environ.get("HORIZON_DAYS", "120"))
 MODELS = [os.environ.get("GEMINI_MODEL", "gemini-3.1-flash-lite"), "gemini-flash-lite-latest", "gemini-flash-latest"]
 API_KEY = os.environ.get("GEMINI_API_KEY", "")
 UA = "Mozilla/5.0 (compatible; djammari.is-bot/1.0)"
-MAX_CHARS = 40000
+MAX_CHARS = 14000
 
 SOURCES = [
     ("Harpa", "https://www.harpa.is/en/whats-on"),
@@ -35,24 +35,27 @@ SOURCES = [
 
 CATEGORIES = ["tónlist", "leikhús", "bíó", "fjölskylda", "djamm", "íþróttir", "list", "annað"]
 
-PROMPT = """Í dag er {today}. Hér er texti af viðburðasíðu ({source}, {url}). Tenglar eru innan hornklofa á undan textanum þeirra.
-Dragðu út ALLA tilgreinda viðburði sem eru á Íslandi og hefjast {today} eða síðar. Sleppa föstum opnunartímum án dagsetningar.
+PROMPT = """Í dag er {today}. Textabrot af viðburðasíðu ({source}); tenglar eru í [hornklofum] á undan textanum þeirra.
+Dragðu út viðburði á Íslandi sem hefjast {today} eða síðar (ekki fastan opnunartíma). Fyrir hvern:
+title (íslenskt, upprunalegt nafn verks), date (YYYY-MM-DD), time (HH:MM eða ""), venue, city,
+category (einn af: {cats}), url (nákvæmlega úr textanum), blurb (ein létt og jákvæð íslensk setning, hámark 140 stafir, aðeins úr textanum).
+Búðu ekkert til. Skilaðu JSON-lista, [] ef ekkert.
 
-Fyrir hvern viðburð skilaðu:
-- title: titill á íslensku (haltu upprunalegu nafni verks/hljómsveitar)
-- date: YYYY-MM-DD (fyrsta dagsetning sem er í framtíð)
-- time: HH:MM eða ""
-- venue: staður
-- city: bær/borg
-- category: eitt af {cats}
-- url: tengill á viðburðinn úr textanum (nákvæmlega eins og hann er)
-- blurb: ein létt og jákvæð setning á íslensku (hámark 140 stafir) sem byggir AÐEINS á texta síðunnar
-
-Ekki búa neitt til. Ef ekkert fannst skilaðu []. Skilaðu JSON-lista.
-
-Texti:
 {text}
 """
+CHUNK = 900
+
+
+def chunks(text: str):
+    i = 0
+    while i < len(text):
+        end = min(len(text), i + CHUNK)
+        if end < len(text):
+            end = text.rfind(" ", i, end) if text.rfind(" ", i, end) > i else end
+        yield text[i:end]
+        if end >= len(text):
+            break
+        i = max(end - 150, i + 1)
 
 
 def fetch_text(url: str) -> str:
@@ -132,19 +135,23 @@ def collect(today: date):
             continue
         if not API_KEY:
             continue
-        out = gemini(PROMPT.format(today=today.isoformat(), source=name, url=url, cats=", ".join(CATEGORIES), text=text))
-        if not isinstance(out, list):
-            continue
-        evs = []
-        for raw in out:
-            ev = valid(raw, url, today, horizon) if isinstance(raw, dict) else None
-            if ev:
-                ev["source"] = name
-                evs.append(ev)
-        by_source[name] = evs
-        pages[url] = digest
+        evs, ok = {}, True
+        for part in chunks(text):
+            out = gemini(PROMPT.format(today=today.isoformat(), source=name, url=url, cats=", ".join(CATEGORIES), text=part))
+            if not isinstance(out, list):
+                ok = False
+                continue
+            for raw in out:
+                ev = valid(raw, url, today, horizon) if isinstance(raw, dict) else None
+                if ev:
+                    ev["source"] = name
+                    evs[ev["id"]] = ev
+            time.sleep(2)
+        if evs:
+            by_source[name] = list(evs.values())
+        if ok:
+            pages[url] = digest
         print(f"{name}: {len(evs)} viðburðir")
-        time.sleep(4)
     seen, merged = set(), []
     for evs in by_source.values():
         for ev in evs:

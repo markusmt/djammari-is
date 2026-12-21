@@ -32,7 +32,7 @@ jobs:
           git config user.name "djammari-bot"
           git config user.email "bot@djammari.is"
           git add data
-          git diff --staged --quiet || (git commit -m "Uppfæra viðburði" && git push)
+          git diff --staged --quiet || (git commit -m "Uppfæra viðburði" && git pull --rebase -X theirs && git push)
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
