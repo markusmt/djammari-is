@@ -18,7 +18,7 @@ PAGES = ROOT / "data" / "pages.json"
 FEATURED = ROOT / "data" / "featured.json"
 SITE = ROOT / "site"
 HORIZON_DAYS = int(os.environ.get("HORIZON_DAYS", "120"))
-MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.1-flash-lite")
+MODELS = [os.environ.get("GEMINI_MODEL", "gemini-3.1-flash-lite"), "gemini-flash-lite-latest", "gemini-flash-latest"]
 API_KEY = os.environ.get("GEMINI_API_KEY", "")
 UA = "Mozilla/5.0 (compatible; djammari.is-bot/1.0)"
 MAX_CHARS = 40000
@@ -69,8 +69,9 @@ def gemini(prompt: str):
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"responseMimeType": "application/json", "temperature": 0.3},
     }).encode()
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
-    for attempt in range(4):
+    for attempt in range(6):
+        model = MODELS[attempt % len(MODELS)]
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
         try:
             req = urllib.request.Request(
                 url, data=body, headers={"Content-Type": "application/json", "x-goog-api-key": API_KEY}
@@ -79,8 +80,8 @@ def gemini(prompt: str):
                 resp = json.load(r)
             return json.loads(resp["candidates"][0]["content"]["parts"][0]["text"])
         except Exception as e:
-            print(f"[viðvörun] gemini (tilraun {attempt + 1}): {e}", file=sys.stderr)
-            time.sleep(8 * (attempt + 1))
+            print(f"[viðvörun] gemini ({model}): {e}", file=sys.stderr)
+            time.sleep(3 * (attempt + 1))
     return None
 
 
