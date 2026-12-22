@@ -305,7 +305,7 @@ def og_image(url: str) -> str:
         m = re.search(pat, h, re.I)
         if m:
             img = urljoin(url, html.unescape(m.group(1)))
-            return "" if re.search(r"logo|favicon|placeholder", img, re.I) else img
+            return "" if re.search(r"logo|favicon|placeholder|\.svg", img, re.I) else img
     return ""
 
 
