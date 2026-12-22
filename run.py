@@ -19,6 +19,8 @@ PAGES = ROOT / "data" / "pages.json"
 FEATURED = ROOT / "data" / "featured.json"
 PICK = ROOT / "data" / "pick.json"
 CHECKED = ROOT / "data" / "checked.json"
+IMAGES = ROOT / "data" / "images.json"
+EMOJI = {"tónlist": "🎵", "leikhús": "🎭", "bíó": "🎬", "fjölskylda": "🎈", "djamm": "🪩", "íþróttir": "🏅", "list": "🎨", "annað": "✨"}
 SITE = ROOT / "site"
 HORIZON_DAYS = int(os.environ.get("HORIZON_DAYS", "120"))
 MODELS = [os.environ.get("GEMINI_MODEL", "gemini-3.1-flash-lite"), "gemini-flash-lite-latest", "gemini-flash-latest"]
@@ -292,14 +294,49 @@ def review(events):
     return [e for e in events if checked.get(e["id"], True)]
 
 
+def og_image(url: str) -> str:
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        h = urllib.request.urlopen(req, timeout=10).read(400000).decode("utf-8", "ignore")
+    except Exception:
+        return ""
+    for pat in (r'<meta[^>]+(?:property|name)=["\'](?:og:image|twitter:image)["\'][^>]*content=["\']([^"\']+)',
+                r'<meta[^>]+content=["\']([^"\']+)["\'][^>]*(?:property|name)=["\'](?:og:image|twitter:image)["\']'):
+        m = re.search(pat, h, re.I)
+        if m:
+            img = urljoin(url, html.unescape(m.group(1)))
+            return "" if re.search(r"logo|favicon|placeholder", img, re.I) else img
+    return ""
+
+
+def add_images(events):
+    cache = json.loads(IMAGES.read_text()) if IMAGES.exists() else {}
+    fetched = 0
+    for e in events:
+        page = e["url"].split("#")[0]
+        if page not in cache and fetched < 40 and time.time() - T0 < 12 * 60:
+            cache[page] = og_image(page)
+            fetched += 1
+        e["image"] = cache.get(page, "")
+    IMAGES.write_text(json.dumps(cache, indent=0))
+    return events
+
+
+def thumb(e):
+    if e.get("image"):
+        return f'<img class="th" src="{html.escape(e["image"])}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=\'<div class=th>{EMOJI.get(e["category"], "✨")}</div>\'">'
+    return f'<div class="th">{EMOJI.get(e["category"], "✨")}</div>'
+
+
 def card(e, today):
     meta = " · ".join(x for x in [e["time"], e["venue"], e["city"]] if x)
     return f"""<article data-r="{html.escape(region(e['city']))}">
+{thumb(e)}<div class="bd">
 <span class="cat">{html.escape(e['category'])}</span>
 <h3><a href="{html.escape(e['url'])}" rel="noopener nofollow" target="_blank">{html.escape(e['title'])}</a></h3>
 <p>{html.escape(e['blurb'])}</p>
 <small>{html.escape(meta)}</small>
-</article>"""
+</div></article>"""
 
 
 def render(events, today: date):
@@ -312,7 +349,7 @@ def render(events, today: date):
         meta = " · ".join(x for x in [when, feat.get("time", ""), feat.get("venue", "")] if x)
         feat_html = f"""<section class="feat"><span class="label">{html.escape(label)}</span>
 <h2><a href="{html.escape(feat['url'])}" rel="noopener{' sponsored' if feat['sponsored'] else ' nofollow'}" target="_blank">{html.escape(feat['title'])}</a></h2>
-<p>{html.escape(feat.get('blurb', ''))}</p><small>{html.escape(meta)}</small></section>"""
+{f'<img class="fi" src="{html.escape(feat["image"])}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">' if feat.get("image") else ""}<p>{html.escape(feat.get('blurb', ''))}</p><small>{html.escape(meta)}</small></section>"""
     groups, cur, body = [], None, []
     for e in events:
         if e["date"] != cur:
@@ -344,7 +381,7 @@ a{{color:#ffd23f;text-decoration:none}} a:hover{{text-decoration:underline}}
 .feat{{background:linear-gradient(135deg,#ff3d9a33,#6a3dff33);border:1px solid #ff3d9a;border-radius:10px;padding:1rem;margin-bottom:1.5rem}}
 .feat h2{{margin:.3rem 0}} .label{{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:#ff7ac0}}
 .day{{font-size:1.1rem;margin:1.6rem 0 .5rem;color:#ff7ac0;border-bottom:1px solid #3a3162}}
-article{{margin:0 0 1rem}} article h3{{margin:.1rem 0;font-size:1.1rem}} article p{{margin:.1rem 0}}
+article{{margin:0 0 1rem;display:flex;gap:.8rem;align-items:flex-start}} .bd{{flex:1;min-width:0}} .th{{width:84px;height:84px;flex:none;border-radius:8px;object-fit:cover;background:linear-gradient(135deg,#6a3dff,#ff3d9a);display:flex;align-items:center;justify-content:center;font-size:2rem}} .fi{{width:100%;max-height:260px;object-fit:cover;border-radius:8px;margin:.4rem 0}} article h3{{margin:.1rem 0;font-size:1.1rem}} article p{{margin:.1rem 0}}
 .cat{{font-size:.7rem;background:#3a3162;border-radius:99px;padding:.1rem .6rem;color:#d6ccff}}
 .filt{{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1rem}}
 .filt button{{background:#2a2350;color:#d6ccff;border:1px solid #3a3162;border-radius:99px;padding:.3rem .8rem;font:inherit;font-size:.9rem;cursor:pointer}}
@@ -375,6 +412,7 @@ def main():
     today = datetime.now(timezone(timedelta(0))).date()
     events = [e for e in collect(today) if not NOT_FUN.search(e["title"])]
     events = review(events)
+    events = add_images(events)
     render(events, today)
     print(f"{len(events)} viðburðir samtals")
 
