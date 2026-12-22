@@ -9,6 +9,7 @@ import shutil
 import sys
 import time
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urljoin
@@ -178,23 +179,25 @@ def collect(today: date):
     for ev in old:
         by_source.setdefault(ev["source"], []).append(ev)
     start = time.time()
-    for name, url in SOURCES:
-        if time.time() - start > 6 * 60:
+
+    def work(src):
+        name, url = src
+        if time.time() - start > 8 * 60:
             print(f"[viðvörun] tímamörk, sleppi {name} þar til næst", file=sys.stderr)
-            continue
+            return None
         try:
             text = fetch_text(url)[:MAX_CHARS]
         except Exception as e:
             print(f"[viðvörun] {name}: {e}", file=sys.stderr)
-            continue
+            return None
         digest = hashlib.sha1(text.encode()).hexdigest()
         if pages.get(url) == digest and name in by_source:
-            continue
+            return None
         if not API_KEY:
-            continue
+            return None
         evs, ok = {}, True
         for part in chunks(text):
-            if time.time() - start > 6 * 60:
+            if time.time() - start > 8 * 60:
                 ok = False
                 break
             out = gemini(PROMPT.format(today=today.isoformat(), source=name, url=url, cats=", ".join(CATEGORIES), text=part))
@@ -206,12 +209,19 @@ def collect(today: date):
                 if ev:
                     ev["source"] = name
                     evs[ev["id"]] = ev
-            time.sleep(2)
-        if evs:
-            by_source[name] = list(evs.values())
-        if ok:
-            pages[url] = digest
+            time.sleep(1)
         print(f"{name}: {len(evs)} viðburðir")
+        return name, url, digest, evs, ok
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for res in pool.map(work, SOURCES):
+            if not res:
+                continue
+            name, url, digest, evs, ok = res
+            if evs:
+                by_source[name] = list(evs.values())
+            if ok:
+                pages[url] = digest
     seen, merged = set(), []
     for evs in by_source.values():
         for ev in evs:
@@ -249,9 +259,9 @@ def pick_featured(events, today: date):
         return None
     cached = json.loads(PICK.read_text()) if PICK.exists() else {}
     keep = next((e for e in week if e["id"] == cached.get("id")), None)
-    if keep and (today - date.fromisoformat(cached["picked"])).days < 7:
+    if keep and cached.get("by") == "gemini" and (today - date.fromisoformat(cached["picked"])).days < 7:
         return {**keep, "sponsored": False}
-    choice = None
+    choice, by = None, "fallback"
     if API_KEY:
         lst = "\n".join(f'{e["id"]} | {e["date"]} | {e["category"]} | {e["title"]} | {e["venue"]}, {e["city"]} | {e["blurb"][:140]}' for e in week[:80])
         out = gemini(
@@ -262,11 +272,12 @@ def pick_featured(events, today: date):
         )
         if isinstance(out, dict):
             choice = next((e for e in week if e["id"] == out.get("id")), None)
+            by = "gemini" if choice else by
     if not choice:
         if keep:
             return {**keep, "sponsored": False}
         choice = next((e for e in week if e["category"] in ("tónlist", "djamm", "leikhús", "list")), week[0])
-    PICK.write_text(json.dumps({"id": choice["id"], "picked": today.isoformat()}))
+    PICK.write_text(json.dumps({"id": choice["id"], "picked": today.isoformat(), "by": by}))
     return {**choice, "sponsored": False}
 
 
@@ -282,7 +293,7 @@ def review(events):
                 "Þú ritstýrir íslenskum skemmtana- og menningarvef (djammari.is). Hér eru færslur sem gætu verið viðburðir. "
                 "Finndu þær sem eru EKKI viðburður sem fólk fer á sér til skemmtunar eða menningar: t.d. upplýsingar um sorphirðu "
                 "eða flokkun, þjónustutilkynningar, opnunartíma, fundi, kosningar, útboð, auglýsingar um vörur eða almennar "
-                "bæjarupplýsingar. Tónleikar, sýningar, böll, hátíðir, brennur, markaðir, uppistand og fjölskylduskemmtun eru í lagi. "
+                "bæjarupplýsingar. Viðburðir á veitingastöðum og börum (hlaðborð, pubquiz, lifandi tónlist, sérstakir matseðlar) eru í lagi. Tónleikar, sýningar, böll, hátíðir, brennur, markaðir, uppistand og fjölskylduskemmtun eru í lagi. "
                 'Ef vafi er, haltu færslunni. Svaraðu JSON: {"fjarlaegja": ["<id>", ...]}.\n\n' + lst
             )
             if not isinstance(out, dict) or not isinstance(out.get("fjarlaegja"), list):
