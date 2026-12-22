@@ -422,6 +422,7 @@ bs.forEach(function(b){{b.onclick=function(){{var r=b.dataset.r;bs.forEach(funct
 as.forEach(function(a){{a.hidden=r&&a.dataset.r!==r}});
 ds.forEach(function(d){{var n=d.nextElementSibling,v=false;while(n&&n.tagName==="ARTICLE"){{if(!n.hidden)v=true;n=n.nextElementSibling}}d.hidden=!v}});}}}});
 </script>
+<script data-goatcounter="https://djammari.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>"""
     SITE.mkdir(exist_ok=True)
     (SITE / "index.html").write_text(page, encoding="utf-8")
