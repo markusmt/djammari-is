@@ -17,6 +17,7 @@ ROOT = Path(__file__).parent
 EVENTS = ROOT / "data" / "events.json"
 PAGES = ROOT / "data" / "pages.json"
 FEATURED = ROOT / "data" / "featured.json"
+PICK = ROOT / "data" / "pick.json"
 SITE = ROOT / "site"
 HORIZON_DAYS = int(os.environ.get("HORIZON_DAYS", "120"))
 MODELS = [os.environ.get("GEMINI_MODEL", "gemini-3.1-flash-lite"), "gemini-flash-lite-latest", "gemini-flash-latest"]
@@ -227,11 +228,30 @@ def pick_featured(events, today: date):
     for f in manual:
         if f.get("from", "0000-00-00") <= today.isoformat() <= f.get("until", "9999-12-31"):
             return {**f, "sponsored": bool(f.get("sponsored"))}
-    week = [e for e in events if date.fromisoformat(e["date"]) <= today + timedelta(days=7)]
-    for e in week:
-        if e["category"] in ("tónlist", "djamm", "leikhús", "list"):
-            return {**e, "sponsored": False}
-    return {**week[0], "sponsored": False} if week else None
+    week = [e for e in events if today <= date.fromisoformat(e["date"]) <= today + timedelta(days=7)]
+    if not week:
+        return None
+    cached = json.loads(PICK.read_text()) if PICK.exists() else {}
+    keep = next((e for e in week if e["id"] == cached.get("id")), None)
+    if keep and (today - date.fromisoformat(cached["picked"])).days < 7:
+        return {**keep, "sponsored": False}
+    choice = None
+    if API_KEY:
+        lst = "\n".join(f'{e["id"]} | {e["date"]} | {e["category"]} | {e["title"]} | {e["venue"]}, {e["city"]} | {e["blurb"][:140]}' for e in week[:80])
+        out = gemini(
+            "Þú ritstýrir íslenskum djammvef. Veldu EINN viðburð vikunnar úr listanum: sá sem flestir "
+            "myndu helst vilja fara á (tónleikar, sýningar, stórviðburðir, skemmtun). Forðastu venjulega "
+            "kvikmyndasýningar, námskeið, barnaviðburði og fundi nema þeir séu einstakir. "
+            'Svaraðu JSON: {"id": "<id úr listanum>"}.\n\n' + lst
+        )
+        if isinstance(out, dict):
+            choice = next((e for e in week if e["id"] == out.get("id")), None)
+    if not choice:
+        if keep:
+            return {**keep, "sponsored": False}
+        choice = next((e for e in week if e["category"] in ("tónlist", "djamm", "leikhús", "list")), week[0])
+    PICK.write_text(json.dumps({"id": choice["id"], "picked": today.isoformat()}))
+    return {**choice, "sponsored": False}
 
 
 def card(e, today):
