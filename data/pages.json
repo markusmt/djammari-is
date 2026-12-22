@@ -1,6 +1,6 @@
 {
  "https://www.leikhusid.is/syningar": "4b055665d3df2d1e43b133d065644ca657707e08",
- "https://tix.is/is/": "ea753d0ad50ad1d68afaeac309235297f324a640",
+ "https://tix.is/is/": "6c838ff08a28d6a856800e72f715e5d39007a49c",
  "https://www.borgarleikhus.is/syningar": "3b3c1f59ed24912a321cf2609181be868f1fc659",
  "https://menningarfelag.is/vidburdir/": "4cf827183f92a4795caabb1178420c9f2c2fedce",
  "https://www.harpa.is/en/whats-on": "b8aeed835a0c966d48b1115dbc8840a3f16795ac",
@@ -11,5 +11,13 @@
  "https://www.south.is/en/experiences/culture-heritage/events": "0cb6e01dd8b382e1791a691e68716aefd0447716",
  "https://www.visitreykjanes.is/en/experiences/events": "2466bb98d4fbb98714ca66ee92040c61aa300b65",
  "https://www.visitvestmannaeyjar.is/events": "e324c7a7528a72c4b82bf69b31d0e428e1c12ca0",
- "https://www.hafnarborg.is": "309d66cb9ea1383f56974d62b013c4e8960886d9"
+ "https://www.hafnarborg.is": "309d66cb9ea1383f56974d62b013c4e8960886d9",
+ "https://www.fjardabyggd.is/vidburdir": "3ae8c4b19e8e42d328716b3b13b7c8408ca2b2b3",
+ "https://www.fljotsdalsherad.is/is/mannlif/vidburdir": "ea7a9cc5cc1452da4ed2f702ac574376e34b813a",
+ "https://www.akranes.is/is/dagatal/naestu-vidburdir": "1aa26be688577d3949308c0afa94e8e61db24a49",
+ "https://www.stykkisholmur.is/is/mannlif/afthreying/vidburdadagatal": "c1f4dc95653801173be9cb365b0cbe2ee3d61709",
+ "https://www.grundarfjordur.is/is/mannlif/ad-bua-i-grundarfirdi/vidburdir": "3500408ead3968c0580e7ba16049c50ba2612330",
+ "https://www.snb.is/is/mannlif/vidburdir/vidburdadagatal": "47fa402fcd27406cb88fdb74ac8e421aa6b85266",
+ "https://www.isafjordur.is/is/vidburdir": "8ce3254a2e19bcc527d85b5cf5cc6fbe49f82313",
+ "https://www.dalvikurbyggd.is/mannlif-og-fritimi/vidburdir": "6579fa893afdf2e4583460e5a2676ffcf108947e"
 }
