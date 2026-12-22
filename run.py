@@ -18,6 +18,7 @@ EVENTS = ROOT / "data" / "events.json"
 PAGES = ROOT / "data" / "pages.json"
 FEATURED = ROOT / "data" / "featured.json"
 PICK = ROOT / "data" / "pick.json"
+CHECKED = ROOT / "data" / "checked.json"
 SITE = ROOT / "site"
 HORIZON_DAYS = int(os.environ.get("HORIZON_DAYS", "120"))
 MODELS = [os.environ.get("GEMINI_MODEL", "gemini-3.1-flash-lite"), "gemini-flash-lite-latest", "gemini-flash-latest"]
@@ -134,7 +135,7 @@ def event_id(title: str, day: str) -> str:
     return hashlib.sha1(f"{title.lower()}|{day}".encode()).hexdigest()[:12]
 
 
-NOT_FUN = re.compile(r"(bæjarstjórn|sveitarstjórn|byggðaráð|fundur\b|fundir\b|nefnd|ráðsfund|aðalfund|ársfund|þing\b)", re.I)
+NOT_FUN = re.compile(r"(bæjarstjórn|sveitarstjórn|byggðaráð|fundur\b|fundir\b|nefnd|flokkun|sorp|rusl|tæming|úrgang|opnunartím|lokað\b|gjaldskrá|ráðsfund|aðalfund|ársfund|þing\b)", re.I)
 
 
 def valid(ev: dict, base: str, today: date, horizon: date):
@@ -173,7 +174,7 @@ def collect(today: date):
         by_source.setdefault(ev["source"], []).append(ev)
     start = time.time()
     for name, url in SOURCES:
-        if time.time() - start > 10 * 60:
+        if time.time() - start > 6 * 60:
             print(f"[viðvörun] tímamörk, sleppi {name} þar til næst", file=sys.stderr)
             continue
         try:
@@ -188,7 +189,7 @@ def collect(today: date):
             continue
         evs, ok = {}, True
         for part in chunks(text):
-            if time.time() - start > 10 * 60:
+            if time.time() - start > 6 * 60:
                 ok = False
                 break
             out = gemini(PROMPT.format(today=today.isoformat(), source=name, url=url, cats=", ".join(CATEGORIES), text=part))
@@ -262,6 +263,33 @@ def pick_featured(events, today: date):
         choice = next((e for e in week if e["category"] in ("tónlist", "djamm", "leikhús", "list")), week[0])
     PICK.write_text(json.dumps({"id": choice["id"], "picked": today.isoformat()}))
     return {**choice, "sponsored": False}
+
+
+def review(events):
+    """Gemini fer yfir nýja viðburði og fellir út það sem er ekki viðburður til að mæta á (sorphirða, tilkynningar o.s.frv.)."""
+    checked = json.loads(CHECKED.read_text()) if CHECKED.exists() else {}
+    todo = [e for e in events if e["id"] not in checked]
+    if API_KEY:
+        for i in range(0, len(todo), 40):
+            batch = todo[i:i + 40]
+            lst = "\n".join(f'{e["id"]} | {e["category"]} | {e["title"]} | {e["venue"]} | {e["blurb"][:120]}' for e in batch)
+            out = gemini(
+                "Þú ritstýrir íslenskum skemmtana- og menningarvef (djammari.is). Hér eru færslur sem gætu verið viðburðir. "
+                "Finndu þær sem eru EKKI viðburður sem fólk fer á sér til skemmtunar eða menningar: t.d. upplýsingar um sorphirðu "
+                "eða flokkun, þjónustutilkynningar, opnunartíma, fundi, kosningar, útboð, auglýsingar um vörur eða almennar "
+                "bæjarupplýsingar. Tónleikar, sýningar, böll, hátíðir, brennur, markaðir, uppistand og fjölskylduskemmtun eru í lagi. "
+                'Ef vafi er, haltu færslunni. Svaraðu JSON: {"fjarlaegja": ["<id>", ...]}.\n\n' + lst
+            )
+            if not isinstance(out, dict) or not isinstance(out.get("fjarlaegja"), list):
+                continue
+            bad = {str(x) for x in out["fjarlaegja"]}
+            for e in batch:
+                checked[e["id"]] = e["id"] not in bad
+                if e["id"] in bad:
+                    print(f"[yfirferð] felli út: {e['title']}", file=sys.stderr)
+            time.sleep(2)
+    CHECKED.write_text(json.dumps(checked))
+    return [e for e in events if checked.get(e["id"], True)]
 
 
 def card(e, today):
@@ -346,6 +374,7 @@ def main():
     EVENTS.parent.mkdir(exist_ok=True)
     today = datetime.now(timezone(timedelta(0))).date()
     events = [e for e in collect(today) if not NOT_FUN.search(e["title"])]
+    events = review(events)
     render(events, today)
     print(f"{len(events)} viðburðir samtals")
 
