@@ -5,6 +5,7 @@ import html
 import json
 import os
 import re
+import shutil
 import sys
 import time
 import urllib.request
@@ -273,6 +274,7 @@ def render(events, today: date):
     listing = "\n".join("\n".join(g) for g in groups) or "<p>Engir viðburðir fundust í bili.</p>"
     page = f"""<!doctype html>
 <html lang="is"><head><meta charset="utf-8">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Djammari.is – hvað er um að vera á Íslandi</title>
 <meta name="description" content="Tónleikar, leikhús, fjölskylduskemmtun og djamm á Íslandi, á einum stað.">
@@ -306,6 +308,8 @@ ds.forEach(function(d){{var n=d.nextElementSibling,v=false;while(n&&n.tagName===
     SITE.mkdir(exist_ok=True)
     (SITE / "index.html").write_text(page, encoding="utf-8")
     (SITE / "CNAME").write_text("djammari.is\n")
+    for f in ("favicon.ico", "favicon.png", "apple-touch-icon.png"):
+        shutil.copy(ROOT / "static" / f, SITE / f)
 
 
 def main():
