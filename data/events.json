@@ -7,20 +7,20 @@
   "venue": "Norræna Húsið",
   "city": "Reykjavík",
   "category": "list",
-  "url": "https://reykjavik.is/borginokkar/vidburdir#/event/729139",
-  "blurb": "Að holdgera byggingu: Líkamar í Aalto byggingum",
+  "url": "https://reykjavik.is/borginokkar/vidburdir#/event/724317",
+  "blurb": "Að holdgera byggingu: Líkamar í Aalto byggingum.",
   "source": "Reykjavíkurborg"
  },
  {
-  "id": "60d6ae5124d4",
-  "title": "Söguheimar",
+  "id": "ba1fb6f7c30c",
+  "title": "Heimur íslenskrar tónlistar | Ævintýraleg tónlistarsaga í Hörpu",
   "date": "2026-12-22",
   "time": "10:00",
-  "venue": "Borgarbókasafnið Sólheimum",
+  "venue": "Heimur íslenskrar tónlistar",
   "city": "Reykjavík",
-  "category": "annað",
-  "url": "https://reykjavik.is/borginokkar/vidburdir#/event/729691",
-  "blurb": "Söguheimar",
+  "category": "tónlist",
+  "url": "https://reykjavik.is/borginokkar/vidburdir#/event/722243",
+  "blurb": "Heimur íslenskrar tónlistar | Ævintýraleg tónlistarsaga í Hörpu.",
   "source": "Reykjavíkurborg"
  },
  {
@@ -36,15 +36,27 @@
   "source": "Harpa"
  },
  {
-  "id": "bc2e62ddd8b7",
-  "title": "Jólin allsstaðar",
+  "id": "25c10bf6866a",
+  "title": "Jólasveinarnir heimsækja safnið",
   "date": "2026-12-22",
-  "time": "16:30",
-  "venue": "Óðinstorg",
+  "time": "11:00",
+  "venue": "Þjóðminjasafn Íslands",
   "city": "Reykjavík",
   "category": "fjölskylda",
-  "url": "https://reykjavik.is/borginokkar/vidburdir#/event/729690",
-  "blurb": "Jólin allsstaðar",
+  "url": "https://reykjavik.is/borginokkar/vidburdir#/event/728356",
+  "blurb": "Jólasveinarnir heimsækja safnið",
+  "source": "Reykjavíkurborg"
+ },
+ {
+  "id": "b54d96adb8c0",
+  "title": "Leiðsögn á Árbæjarsafni",
+  "date": "2026-12-22",
+  "time": "13:00",
+  "venue": "Árbæjarsafn",
+  "city": "Reykjavík",
+  "category": "annað",
+  "url": "https://reykjavik.is/borginokkar/vidburdir#/event/689871",
+  "blurb": "Leiðsögn á Árbæjarsafni.",
   "source": "Reykjavíkurborg"
  },
  {
@@ -58,6 +70,18 @@
   "url": "https://www.harpa.is/en/events/21580",
   "blurb": "Vitringarnir 3 - 2026",
   "source": "Harpa"
+ },
+ {
+  "id": "68d16839a191",
+  "title": "J.S. Bach á þriðjudagskvöldum",
+  "date": "2026-12-22",
+  "time": "20:00",
+  "venue": "Dómkirkjan í Reykjavík",
+  "city": "Reykjavík",
+  "category": "tónlist",
+  "url": "https://reykjavik.is/borginokkar/vidburdir#/event/712923",
+  "blurb": "J.S. Bach á þriðjudagskvöldum",
+  "source": "Reykjavíkurborg"
  },
  {
   "id": "c5f1d8f18753",
@@ -76,12 +100,24 @@
   "title": "1991",
   "date": "2026-12-22",
   "time": "",
-  "venue": "Menningarfélag Akureyrar",
-  "city": "Akureyri",
-  "category": "annað",
-  "url": "https://tix.is/event/22626/1991",
-  "blurb": "1991",
-  "source": "Tix.is"
+  "venue": "Borgarleikhúsið",
+  "city": "Reykjavík",
+  "category": "tónlist",
+  "url": "https://www.borgarleikhus.is/syningar/27",
+  "blurb": "Hrífandi og aðgengileg ópera um sögulegar ástir",
+  "source": "Borgarleikhúsið"
+ },
+ {
+  "id": "052e47a81672",
+  "title": "Albúm",
+  "date": "2026-12-22",
+  "time": "",
+  "venue": "Borgarleikhúsið",
+  "city": "Reykjavík",
+  "category": "leikhús",
+  "url": "https://www.borgarleikhus.is/syningar/album",
+  "blurb": "Albúm eru meira en bara safn",
+  "source": "Borgarleikhúsið"
  },
  {
   "id": "7a8757f7696a",
@@ -96,6 +132,18 @@
   "source": "Borgarleikhúsið"
  },
  {
+  "id": "2b3d9fb95763",
+  "title": "Djúp Slökun & Sjálfsstyrking",
+  "date": "2026-12-22",
+  "time": "",
+  "venue": "Norðurland",
+  "city": "Norðurland",
+  "category": "annað",
+  "url": "https://www.dalvikurbyggd.is/mannlif-og-fritimi/vidburdir/djup-slokun-sjalfsstyrking-2",
+  "blurb": "Gefðu þér smá tíma, hægðu á þér og tengstu sjálfri/sjálfum þér á ný.",
+  "source": "Dalvíkurbyggð (Norðurland)"
+ },
+ {
   "id": "595a1781f3ba",
   "title": "Ekki hugmynd",
   "date": "2026-12-22",
@@ -108,8 +156,20 @@
   "source": "Borgarleikhúsið"
  },
  {
-  "id": "2b3d9fb95763",
-  "title": "Djúp Slökun & Sjálfsstyrking",
+  "id": "c15a320a9e89",
+  "title": "Flokkun um jól",
+  "date": "2026-12-22",
+  "time": "",
+  "venue": "Ísafjarðarbær",
+  "city": "Vestfirðir",
+  "category": "annað",
+  "url": "https://www.isafjordur.is/is/stjornsysla/frettir-og-utgafa/frettasafn/flokkun-um-jolin",
+  "blurb": "Hér má finna upplýsingar um flokkun um jólin.",
+  "source": "Ísafjarðarbær (Vestfirðir)"
+ },
+ {
+  "id": "37edc5c32d64",
+  "title": "Fáir eftir Vitringarnir 3 - 2026",
   "date": "2026-12-22",
   "time": "",
   "venue": "Norðurland",
@@ -164,7 +224,7 @@
   "city": "Reykjavík",
   "category": "tónlist",
   "url": "https://tix.is/event/21543/heimur-islenskrar-tonlistar",
-  "blurb": "Heimur íslenskrar tónlistar",
+  "blurb": "Heimur íslenskrar tónlistar.",
   "source": "Tix.is"
  },
  {
@@ -172,7 +232,7 @@
   "title": "Hetjur hafsins",
   "date": "2026-12-22",
   "time": "",
-  "venue": "Þjóðleikhús",
+  "venue": "Þjóðleikhúsið",
   "city": "Reykjavík",
   "category": "leikhús",
   "url": "https://tix.is/event/21716/hetjur-hafsins",
@@ -228,18 +288,6 @@
   "source": "Tix.is"
  },
  {
-  "id": "eb95e32eae1d",
-  "title": "Improv Ísland",
-  "date": "2026-12-22",
-  "time": "",
-  "venue": "Þjóðleikhúsið",
-  "city": "Reykjavík",
-  "category": "leikhús",
-  "url": "https://tix.is/event/3075/improv-island",
-  "blurb": "Improv Ísland",
-  "source": "Tix.is"
- },
- {
   "id": "9274613be709",
   "title": "Ingó og Gummi",
   "date": "2026-12-22",
@@ -248,7 +296,7 @@
   "city": "Selfoss",
   "category": "tónlist",
   "url": "https://tix.is/event/22437/ingo-og-gummi",
-  "blurb": "Ingó og Gummi",
+  "blurb": "Ingó og Gummi.",
   "source": "Tix.is"
  },
  {
@@ -260,7 +308,7 @@
   "city": "Reykjavík",
   "category": "fjölskylda",
   "url": "https://reykjavik.is/borginokkar",
-  "blurb": "Það verður nóg um að vera í Reykjavík á aðventunni og ættu öll að geta fundið eitthvað við sitt hæfi.",
+  "blurb": "Jólamarkaðir, skautagleði og ævintýralegur jólaskógur eru meðal þess sem gestir geta notið.",
   "source": "Reykjavíkurborg"
  },
  {
@@ -295,7 +343,7 @@
   "venue": "Lækjartorg",
   "city": "Reykjavík",
   "category": "annað",
-  "url": "https://reykjavik.is/borginokkar",
+  "url": "https://reykjavik.is/",
   "blurb": "Dagana fyrir jól mun Skógræktarfélag Reykjavíkur auka við jólastemninguna úr skóginum í Heiðmörk niður í miðborg Reykjavíkur.",
   "source": "Reykjavíkurborg"
  },
@@ -304,12 +352,24 @@
   "title": "Jólatré í Gróðurhúsinu",
   "date": "2026-12-22",
   "time": "",
-  "venue": "Lækjartorg",
+  "venue": "Gróðurhúsið á Lækjartorgi",
   "city": "Reykjavík",
   "category": "fjölskylda",
   "url": "https://heidmork.is/jol-laekjartorg/",
   "blurb": "Í Gróðurhúsinu á Lækjartorgi verður hægt að kaupa jólatré, tröpputré og greinabúnt.",
   "source": "Reykjavíkurborg"
+ },
+ {
+  "id": "8c2572032497",
+  "title": "Kristmundur Axel – Kominn Heim",
+  "date": "2026-12-22",
+  "time": "",
+  "venue": "Egilshöll",
+  "city": "Reykjavík",
+  "category": "tónlist",
+  "url": "https://tix.is/event/22701/creedence-clearwater-revival-heidurstonleikar",
+  "blurb": "Kristmundur Axel – Kominn Heim í Egilshöll.",
+  "source": "Tix.is"
  },
  {
   "id": "4258a9844610",
@@ -355,8 +415,8 @@
   "venue": "Dómkirkjan í Reykjavík",
   "city": "Reykjavík",
   "category": "tónlist",
-  "url": "https://tix.is/event/22682/mozart-vid-kertaljos-i-fimm-kirkjum-17-22-des",
-  "blurb": "Mozart við kertaljós í fimm kirkjum.",
+  "url": "https://tix.is/event/21580/vitringarnir-3-2026",
+  "blurb": "Mozart við kertaljós í fimm kirkjum í Dómkirkjunni í Reykjavík.",
   "source": "Tix.is"
  },
  {
@@ -382,6 +442,18 @@
   "url": "https://leikhusid.is/operan-forsida/opnunarvidburdur-operunnar/",
   "blurb": "Opnunarviðburður Óperunnar.",
   "source": "Þjóðleikhúsið"
+ },
+ {
+  "id": "2f2cad38647d",
+  "title": "Pétur og kötturinn Brandur",
+  "date": "2026-12-22",
+  "time": "",
+  "venue": "Borgarleikhúsið",
+  "city": "Reykjavík",
+  "category": "fjölskylda",
+  "url": "https://www.borgarleikhus.is/syningar/petur-og-kotturinn-brandur",
+  "blurb": "Hjartnæm og sprenghlægileg barnasýning",
+  "source": "Borgarleikhúsið"
  },
  {
   "id": "9bfa2f119313",
@@ -510,10 +582,46 @@
   "time": "",
   "venue": "Borgarleikhúsið",
   "city": "Reykjavík",
-  "category": "tónlist",
+  "category": "leikhús",
   "url": "https://tix.is/event/21466/thegar-trolli-stal-jolunum-songleikur",
   "blurb": "Þegar Trölli stal jólunum! Söngleikur",
   "source": "Tix.is"
+ },
+ {
+  "id": "96ac13b68b4d",
+  "title": "Jólasveinar sækja að í Safnahúsinu!",
+  "date": "2026-12-23",
+  "time": "10:00",
+  "venue": "Safnahúsið",
+  "city": "Reykjavík",
+  "category": "fjölskylda",
+  "url": "https://reykjavik.is/borginokkar/vidburdir#/event/728284",
+  "blurb": "Jólasveinar sækja að í Safnahúsinu!",
+  "source": "Reykjavíkurborg"
+ },
+ {
+  "id": "60887ba68b00",
+  "title": "Jólasveinarnir heimsækja safnið",
+  "date": "2026-12-23",
+  "time": "11:00",
+  "venue": "Þjóðminjasafn Íslands",
+  "city": "Reykjavík",
+  "category": "fjölskylda",
+  "url": "https://reykjavik.is/borginokkar/vidburdir#/event/728357",
+  "blurb": "Jólasveinarnir heimsækja safnið.",
+  "source": "Reykjavíkurborg"
+ },
+ {
+  "id": "a30e804e8dce",
+  "title": "Jólasvellið á Ingólfstorgi",
+  "date": "2026-12-23",
+  "time": "12:00",
+  "venue": "Ingólfstorg",
+  "city": "Reykjavík",
+  "category": "fjölskylda",
+  "url": "https://reykjavik.is/borginokkar/vidburdir#/event/728017",
+  "blurb": "Jólasvellið á Ingólfstorgi ✨",
+  "source": "Reykjavíkurborg"
  },
  {
   "id": "824ccb4c39ec",
@@ -548,7 +656,7 @@
   "city": "Reykjavík",
   "category": "tónlist",
   "url": "https://tix.is/event/22586/jolanott-scrooge",
-  "blurb": "DRN og Magnús Jóhann halda jólatónleika á Þorláksmessu.",
+  "blurb": "DRN og Magnús Jóhann Jólatónleikar á Þorláksmessu í Háskólabíói.",
   "source": "Tix.is"
  },
  {
@@ -620,7 +728,7 @@
   "city": "Kópavogur",
   "category": "leikhús",
   "url": "https://tix.is/event/22586/jolanott-scrooge",
-  "blurb": "Jólanótt Scrooge í Salnum.",
+  "blurb": "Jólanótt Scrooge í Salurinn 23. - 26. desember.",
   "source": "Tix.is"
  },
  {
@@ -632,7 +740,7 @@
   "city": "Norðurland",
   "category": "annað",
   "url": "https://www.northiceland.is/en/travel-info/events/skotuhladbord-a-sauda",
-  "blurb": "Lunch at LYST.",
+  "blurb": "Matarviðburðir og markaðir",
   "source": "Markaðsstofa Norðurlands"
  },
  {
@@ -641,7 +749,7 @@
   "date": "2026-12-23",
   "time": "",
   "venue": "LYST",
-  "city": "Norðurland",
+  "city": "Akureyri",
   "category": "annað",
   "url": "https://www.northiceland.is/en/travel-info/events/fersk-skata-a-lyst",
   "blurb": "St. Thorlak's Day Lunch at LYST",
@@ -680,7 +788,7 @@
   "city": "Mývatn",
   "category": "fjölskylda",
   "url": "https://www.northiceland.is/en/travel-info/events/jolasveinarnir-i-dimmuborgum-1",
-  "blurb": "The Yule Lads in Dimmuborgir Lake Mývatn",
+  "blurb": "The Yule Lads in Dimmuborgir",
   "source": "Markaðsstofa Norðurlands"
  },
  {
@@ -692,19 +800,7 @@
   "city": "Norðurland",
   "category": "annað",
   "url": "https://www.northiceland.is/en/travel-info/events/villi-vandraedaskald-kosy-jolatonar-a-thorlaksmessu",
-  "blurb": "Traditional St. Thorlak's Day Buffet at Sauðá.",
-  "source": "Markaðsstofa Norðurlands"
- },
- {
-  "id": "18a24c7d44de",
-  "title": "Villi vandræðaskáld – Christmas Concert at LYST",
-  "date": "2026-12-23",
-  "time": "",
-  "venue": "LYST",
-  "city": "Norðurland",
-  "category": "tónlist",
-  "url": "https://www.northiceland.is/en/travel-info/events/jolakviss-a-holtinu",
-  "blurb": "Villi vandræðaskáld – Christmas Concert at LYST.",
+  "blurb": "Traditional St. Thorlak's Day Buffet at Sauðá",
   "source": "Markaðsstofa Norðurlands"
  },
  {
@@ -750,9 +846,9 @@
   "time": "",
   "venue": "Sviðið",
   "city": "Selfoss",
-  "category": "djamm",
+  "category": "tónlist",
   "url": "https://tix.is/event/22667/annar-i-jolum-ballid-a-selfossi",
-  "blurb": "Annar í jólum ballið á Selfossi.",
+  "blurb": "Hátíðlegt ball á öðrum í jólum á Selfossi.",
   "source": "Tix.is"
  },
  {
@@ -762,8 +858,8 @@
   "time": "",
   "venue": "Holtið",
   "city": "Norðurland",
-  "category": "annað",
-  "url": "https://www.northiceland.is/en/travel-info/events/jolakviss-a-holtinu",
+  "category": "djamm",
+  "url": "https://www.northiceland.is/en/travel-info/events/stefnumot-vid-fortidina",
   "blurb": "Christmas Pub Quiz at Holtið",
   "source": "Markaðsstofa Norðurlands"
  },
@@ -774,7 +870,7 @@
   "time": "",
   "venue": "Sjallinn",
   "city": "Akureyri",
-  "category": "tónlist",
+  "category": "djamm",
   "url": "https://tix.is/event/22729/heimkoman-i-sjallanum-26-des",
   "blurb": "HEIMKOMAN Í SJALLANUM 26.DES!",
   "source": "Tix.is"
@@ -812,8 +908,20 @@
   "city": "Sandgerði",
   "category": "tónlist",
   "url": "https://tix.is/event/22424/sound-of-iceland",
-  "blurb": "Tónleikar í Sandgerðiskirkju.",
+  "blurb": "Tónlistarviðburðurinn Sound of Iceland í Sandgerðiskirkju.",
   "source": "Tix.is"
+ },
+ {
+  "id": "2db5f331f4f5",
+  "title": "Villi vandræðaskáld – Christmas Concert at LYST 🎄",
+  "date": "2026-12-26",
+  "time": "",
+  "venue": "LYST",
+  "city": "Norðurland",
+  "category": "tónlist",
+  "url": "https://www.northiceland.is/en/travel-info/events/jolakviss-a-holtinu",
+  "blurb": "Villi vandræðaskáld – Christmas Concert at LYST 🎄",
+  "source": "Markaðsstofa Norðurlands"
  },
  {
   "id": "de340b1aa9c1",
@@ -847,8 +955,8 @@
   "venue": "Harpa",
   "city": "Reykjavík",
   "category": "tónlist",
-  "url": "https://tix.is/event/22701/creedence-clearwater-revival-heidurstonleikar",
-  "blurb": "Stórtónleikar með Elly Vilhjálms í Hörpu milli jóla og nýárs.",
+  "url": "https://tix.is/event/22260/thorlaksmessutonleikar-bubba-morthens",
+  "blurb": "Elly Vilhjálms, stórtónleikar milli jóla og nýárs í Hörpu.",
   "source": "Tix.is"
  },
  {
@@ -858,7 +966,7 @@
   "time": "",
   "venue": "Borgarleikhúsið",
   "city": "Reykjavík",
-  "category": "list",
+  "category": "leikhús",
   "url": "https://tix.is/event/18119/joladraumar-islenski-dansflokkurinn",
   "blurb": "Jóladraumar með Íslenska dansflokknum í Borgarleikhúsinu.",
   "source": "Tix.is"
@@ -872,7 +980,7 @@
   "city": "Reyðarfjörður",
   "category": "fjölskylda",
   "url": "https://www.fjardabyggd.is/vidburdir/ungmennafelagid-valur-90-ara---afmaelishatid",
-  "blurb": "Ungmennafélagið Valur fagnar 90 ára afmæli sunnudaginn 27. desember með fjölbreyttri dagskrá fyrir alla fjölskylduna á Reyðarfirði.",
+  "blurb": "Ungmennafélagið Valur fagnar 90 ára afmæli með fjölbreyttri dagskrá fyrir alla fjölskylduna.",
   "source": "Fjarðabyggð (Austurland)"
  },
  {
@@ -893,7 +1001,7 @@
   "date": "2026-12-28",
   "time": "",
   "venue": "Bókasafnið í Dalvík",
-  "city": "Norðurland",
+  "city": "Dalvíkurbyggð",
   "category": "fjölskylda",
   "url": "https://www.dalvikurbyggd.is/mannlif-og-fritimi/vidburdir/nattfata-sogustund-a-polsku",
   "blurb": "Załóż piżamę i przyjdź na przytulne czytanie bajek w Bibliotece w Dalvíku podczas przerwy świątecznej!",
@@ -905,7 +1013,7 @@
   "date": "2026-12-29",
   "time": "",
   "venue": "Bókasafnið í Dalvík",
-  "city": "Norðurland",
+  "city": "Dalvíkurbyggð",
   "category": "fjölskylda",
   "url": "https://www.dalvikurbyggd.is/mannlif-og-fritimi/vidburdir/nattfata-sogustund-a-islensku",
   "blurb": "Mættu í náttfötunum og njóttu morgunstundar með sögum og samveru í lestri.",
@@ -917,7 +1025,7 @@
   "date": "2026-12-30",
   "time": "",
   "venue": "Bókasafnið í Dalvík",
-  "city": "Norðurland",
+  "city": "Dalvíkurbyggð",
   "category": "fjölskylda",
   "url": "https://www.dalvikurbyggd.is/mannlif-og-fritimi/vidburdir/nattfata-sogustund-a-islensku",
   "blurb": "Mættu í náttfötunum og njóttu morgunstundar með sögum og samveru í lestri.",
@@ -956,7 +1064,7 @@
   "city": "Austurland",
   "category": "annað",
   "url": "https://www.fjardabyggd.is/vidburdir/aramotabrennur-i-fjardabyggd-2",
-  "blurb": "Kveikt verður í sex áramótabrennum í Fjarðabyggð á gamlársdag, fimmtudaginn 31. desember.",
+  "blurb": "Kveikt verður í sex áramótabrennum í Fjarðabyggð á gamlársdag.",
   "source": "Fjarðabyggð (Austurland)"
  },
  {
@@ -979,8 +1087,20 @@
   "venue": "Norðurland",
   "city": "Norðurland",
   "category": "list",
-  "url": "https://www.northiceland.is/en/travel-info/events/uppistand-med-pernille-haaland",
+  "url": "https://www.northiceland.is/en/travel-info/events/stefnumot-vid-fortidina",
   "blurb": "A rendezvous with the past.",
+  "source": "Markaðsstofa Norðurlands"
+ },
+ {
+  "id": "8b3179f7e639",
+  "title": "Mývatn Winter Festival April '27",
+  "date": "2027-01-01",
+  "time": "",
+  "venue": "Norðurland",
+  "city": "Norðurland",
+  "category": "list",
+  "url": "https://www.northiceland.is/en/travel-info/events/myvatn-winter-festival",
+  "blurb": "Mývatn Winter Festival.",
   "source": "Markaðsstofa Norðurlands"
  },
  {
@@ -990,9 +1110,9 @@
   "time": "",
   "venue": "Norðurland",
   "city": "Norðurland",
-  "category": "annað",
+  "category": "list",
   "url": "https://www.northiceland.is/en/travel-info/events/myvatn-winter-festival",
-  "blurb": "Mývatn Winter Festival",
+  "blurb": "Mývatn Winter Festival.",
   "source": "Markaðsstofa Norðurlands"
  },
  {
@@ -1026,7 +1146,7 @@
   "time": "",
   "venue": "Hlégarður",
   "city": "Mosfellsbær",
-  "category": "djamm",
+  "category": "tónlist",
   "url": "https://tix.is/event/22793/aramotaball-i-hlegardi",
   "blurb": "Áramótaball í Hlégarði",
   "source": "Tix.is"
@@ -1088,7 +1208,7 @@
   "city": "Kópavogur",
   "category": "tónlist",
   "url": "https://tix.is/event/22758/hatidartonleikar-rotary",
-  "blurb": "Hátíðartónleikar Rótarý.",
+  "blurb": "Hátíðartónleikar Rótarý í Salnum.",
   "source": "Tix.is"
  },
  {
@@ -1140,15 +1260,27 @@
   "source": "Harpa"
  },
  {
-  "id": "3770cb3cb336",
-  "title": "Ókyrrð",
+  "id": "ca8e17108132",
+  "title": "Vínartónleikar - Sinfóníuhljómsveit Íslands",
   "date": "2027-01-07",
   "time": "",
-  "venue": "Tjarnarbíó",
+  "venue": "Harpa",
   "city": "Reykjavík",
-  "category": "leikhús",
-  "url": "https://tix.is/event/22342/okyrrd",
-  "blurb": "Ókyrrð",
+  "category": "tónlist",
+  "url": "https://tix.is/event/21697/vinartonleikar-sinfoniuhljomsveit-islands",
+  "blurb": "Vínartónleikar - Sinfóníuhljómsveit Íslands í Hörpu.",
+  "source": "Tix.is"
+ },
+ {
+  "id": "b4fca2d72522",
+  "title": "Vínskólinn á Spritz",
+  "date": "2027-01-07",
+  "time": "",
+  "venue": "Spritz",
+  "city": "Reykjavík",
+  "category": "annað",
+  "url": "https://tix.is/event/14554/vinskolinn-a-spritz",
+  "blurb": "Vínskólinn á Spritz",
   "source": "Tix.is"
  },
  {
@@ -1162,18 +1294,6 @@
   "url": "https://www.harpa.is/en/events/21983",
   "blurb": "Útkall",
   "source": "Harpa"
- },
- {
-  "id": "2b2dcc6b34e0",
-  "title": "Ekki hugmynd",
-  "date": "2027-01-08",
-  "time": "",
-  "venue": "Borgarleikhúsið",
-  "city": "Reykjavík",
-  "category": "leikhús",
-  "url": "https://tix.is/event/19975/ekki-hugmynd",
-  "blurb": "Ekki hugmynd í Borgarleikhúsinu.",
-  "source": "Tix.is"
  },
  {
   "id": "b545e4973141",
@@ -1248,18 +1368,6 @@
   "source": "Harpa"
  },
  {
-  "id": "4dbfa52b9229",
-  "title": "Andrew og SÁ spila Rachmaninoff 2 - Sígildir sunnudagar",
-  "date": "2027-01-10",
-  "time": "",
-  "venue": "Harpa",
-  "city": "Reykjavík",
-  "category": "tónlist",
-  "url": "https://tix.is/event/22386/andrew-og-sa-spila-rachmaninoff-2-sigildir-sunnudagar",
-  "blurb": "Andrew og SÁ spila Rachmaninoff 2 - Sígildir sunnudagar.",
-  "source": "Tix.is"
- },
- {
   "id": "45c1d94fcfcf",
   "title": "Bransadagurinn 2027",
   "date": "2027-01-12",
@@ -1308,18 +1416,6 @@
   "source": "Harpa"
  },
  {
-  "id": "9b2660afe310",
-  "title": "Jón Hjartarson les Aðventu eftir Gunnar Gunnarsson í þremur hlutum",
-  "date": "2027-01-15",
-  "time": "",
-  "venue": "Hannesarholt",
-  "city": "Reykjavík",
-  "category": "leikhús",
-  "url": "https://tix.is/event/22592/jon-hjartarson-les-adventu-eftir-gunnar-gunnarsson-i-thremur-hlutum",
-  "blurb": "Jón Hjartarson les Aðventu eftir Gunnar Gunnarsson í þremur hlutum",
-  "source": "Tix.is"
- },
- {
   "id": "4a84e7be278a",
   "title": "Hnotubrjóturinn: Symphony Of Lights - Grand Kyiv Ballet",
   "date": "2027-01-16",
@@ -1332,27 +1428,15 @@
   "source": "Harpa"
  },
  {
-  "id": "9d4ddae6161b",
-  "title": "Mannakorn í Háskólabíó",
+  "id": "df63028a7f06",
+  "title": "Jón Hjartarson les Aðventu eftir Gunnar Gunnarsson í þremur hlutum",
   "date": "2027-01-16",
   "time": "",
-  "venue": "Háskólabíó",
+  "venue": "Hannesarholt",
   "city": "Reykjavík",
-  "category": "tónlist",
-  "url": "https://tix.is/event/22722/mannakorn-i-haskolabio",
-  "blurb": "Mannakorn í Háskólabíó",
-  "source": "Tix.is"
- },
- {
-  "id": "1d4f0a2c4320",
-  "title": "Symphony Of Lights - Grand Kyiv Ballet",
-  "date": "2027-01-16",
-  "time": "",
-  "venue": "Harpa",
-  "city": "Reykjavík",
-  "category": "list",
-  "url": "https://tix.is/is/",
-  "blurb": "Symphony Of Lights - Grand Kyiv Ballet",
+  "category": "leikhús",
+  "url": "https://tix.is/event/22592/jon-hjartarson-les-adventu-eftir-gunnar-gunnarsson-i-thremur-hlutum",
+  "blurb": "Jón Hjartarson les Aðventu eftir Gunnar Gunnarsson í þremur hlutum.",
   "source": "Tix.is"
  },
  {
@@ -1388,7 +1472,7 @@
   "city": "Reykjavík",
   "category": "leikhús",
   "url": "https://tix.is/event/22767/songleikurinn-urinetown",
-  "blurb": "Söngleikurinn Urinetown í Borgarleikhúsinu.",
+  "blurb": "Söngleikurinn Urinetown",
   "source": "Tix.is"
  },
  {
@@ -1426,6 +1510,30 @@
   "url": "https://www.harpa.is/en/events/22120",
   "blurb": "Gunnar Þórðarson's Songbook - Iceland Symphony Orchestra.",
   "source": "Harpa"
+ },
+ {
+  "id": "3fef3928155f",
+  "title": "Söngbók Gunna Þórðar - Sinfóníuhljómsveit Íslands",
+  "date": "2027-01-21",
+  "time": "",
+  "venue": "Harpa",
+  "city": "Reykjavík",
+  "category": "tónlist",
+  "url": "https://tix.is/event/22563/songbok-gunna-thordar-sinfoniuhljomsveit-islands",
+  "blurb": "Söngbók Gunna Þórðar - Sinfóníuhljómsveit Íslands",
+  "source": "Tix.is"
+ },
+ {
+  "id": "1e7eeeb94ddf",
+  "title": "Söngbók Gunna Þórðar - Sinfóníuhljómsveit Íslands",
+  "date": "2027-01-22",
+  "time": "",
+  "venue": "Harpa",
+  "city": "Reykjavík",
+  "category": "tónlist",
+  "url": "https://tix.is/event/22563/songbok-gunna-thordar-sinfoniuhljomsveit-islands",
+  "blurb": "Söngbók Gunna Þórðar - Sinfóníuhljómsveit Íslands",
+  "source": "Tix.is"
  },
  {
   "id": "ecba85caea60",
@@ -1615,8 +1723,8 @@
   "venue": "Harpa",
   "city": "Reykjavík",
   "category": "tónlist",
-  "url": "https://tix.is/event/22777/carolin-widmann-einleikstonleikar",
-  "blurb": "CAROLIN WIDMANN Einleikstónleikar",
+  "url": "https://tix.is/event/22777/osynilegar-borgir-trio-sol",
+  "blurb": "CAROLIN WIDMANN Einleikstónleikar Harpa",
   "source": "Tix.is"
  },
  {
@@ -1627,8 +1735,8 @@
   "venue": "Harpa",
   "city": "Reykjavík",
   "category": "tónlist",
-  "url": "https://tix.is/event/22778/ouroboros-caput-ensemble",
-  "blurb": "OUROBOROS – Caput Ensemble",
+  "url": "https://tix.is/event/22778/carolin-widmann-einleikstonleikar",
+  "blurb": "OUROBOROS – Caput Ensemble Harpa",
   "source": "Tix.is"
  },
  {
@@ -1699,8 +1807,8 @@
   "venue": "Harpa",
   "city": "Reykjavík",
   "category": "tónlist",
-  "url": "https://tix.is/event/22785/103",
-  "blurb": "103°",
+  "url": "https://tix.is/event/22785/kammersveitin-a-myrkum",
+  "blurb": "103° Harpa",
   "source": "Tix.is"
  },
  {
@@ -1711,8 +1819,8 @@
   "venue": "Harpa",
   "city": "Reykjavík",
   "category": "tónlist",
-  "url": "https://tix.is/event/22782/diskantdraumar-n-icegirls",
-  "blurb": "DISKANTDRAUMAR (N)ICEGIRLS",
+  "url": "https://tix.is/event/22782/kammerkorinn-huldur",
+  "blurb": "DISKANTDRAUMAR (N)ICEGIRLS Harpa",
   "source": "Tix.is"
  },
  {
@@ -1723,8 +1831,8 @@
   "venue": "Harpa",
   "city": "Reykjavík",
   "category": "tónlist",
-  "url": "https://tix.is/event/22781/kammerkorinn-huldur",
-  "blurb": "KAMMERKÓRINN HULDUR",
+  "url": "https://tix.is/event/22781/mit-og-muba-a-myrkum",
+  "blurb": "KAMMERKÓRINN HULDUR Harpa",
   "source": "Tix.is"
  },
  {
@@ -1735,8 +1843,8 @@
   "venue": "Harpa",
   "city": "Reykjavík",
   "category": "tónlist",
-  "url": "https://tix.is/event/22784/kammersveitin-a-myrkum",
-  "blurb": "KAMMERSVEITIN Á MYRKUM",
+  "url": "https://tix.is/event/22784/diskantdraumar-n-icegirls",
+  "blurb": "KAMMERSVEITIN Á MYRKUM Harpa",
   "source": "Tix.is"
  },
  {
@@ -1747,8 +1855,8 @@
   "venue": "Harpa",
   "city": "Reykjavík",
   "category": "tónlist",
-  "url": "https://tix.is/event/22780/mit-og-muba-a-myrkum",
-  "blurb": "MÍT OG MUBA Á MYRKUM",
+  "url": "https://tix.is/event/22780/cantoque-syngur-ingibjorgu-yri",
+  "blurb": "MÍT OG MUBA Á MYRKUM Harpa",
   "source": "Tix.is"
  },
  {
@@ -1759,8 +1867,8 @@
   "venue": "Norðurland",
   "city": "Norðurland",
   "category": "list",
-  "url": "https://www.northiceland.is/en/travel-info/events/myvatn-winter-festival",
-  "blurb": "Pernille Haaland - Nordic AF.",
+  "url": "https://www.northiceland.is/en/travel-info/events/uppistand-med-pernille-haaland",
+  "blurb": "Pernille Haaland - Nordic AF",
   "source": "Markaðsstofa Norðurlands"
  },
  {
@@ -1771,8 +1879,8 @@
   "venue": "Langholtskirkja",
   "city": "Reykjavík",
   "category": "tónlist",
-  "url": "https://tix.is/event/22779/cantoque-syngur-ingibjorgu-yri",
-  "blurb": "CANTOQUE SYNGUR INGIBJÖRGU ÝRI",
+  "url": "https://tix.is/event/22779/ouroboros-caput-ensemble",
+  "blurb": "CANTOQUE SYNGUR INGIBJÖRGU ÝRI Langholtskirkja",
   "source": "Tix.is"
  },
  {
@@ -1808,31 +1916,7 @@
   "city": "Reykjanesbær",
   "category": "tónlist",
   "url": "https://tix.is/event/22762/junius-meyvant-a-truno",
-  "blurb": "Júníus Meyvant á trúnó.",
-  "source": "Tix.is"
- },
- {
-  "id": "0f25f1f217be",
-  "title": "Where the Land Begins",
-  "date": "2027-02-01",
-  "time": "",
-  "venue": "Suðurland",
-  "city": "Suðurland",
-  "category": "list",
-  "url": "https://www.south.is/en/experiences/culture-heritage/events/where-the-land-begins",
-  "blurb": "Where the Land Begins",
-  "source": "Markaðsstofa Suðurlands"
- },
- {
-  "id": "d77b294d6c27",
-  "title": "Júníus Meyvant á trúnó",
-  "date": "2027-02-04",
-  "time": "",
-  "venue": "Hljómahöll",
-  "city": "Reykjanesbær",
-  "category": "tónlist",
-  "url": "https://tix.is/event/22762/junius-meyvant-a-truno",
-  "blurb": "Júníus Meyvant á trúnó.",
+  "blurb": "Júníus Meyvant á trúnó í Hljómahöll.",
   "source": "Tix.is"
  },
  {
@@ -1872,27 +1956,15 @@
   "source": "Menningarfélag Akureyrar"
  },
  {
-  "id": "43484b6f06cc",
-  "title": "Áramótaball í Hlégarði",
+  "id": "c8e3bd095658",
+  "title": "Rumours 50 ára",
   "date": "2027-02-06",
   "time": "",
-  "venue": "Hlégarður",
-  "city": "Mosfellsbær",
-  "category": "djamm",
-  "url": "https://tix.is/is/",
-  "blurb": "Áramótaball verður haldið í Hlégarði.",
-  "source": "Tix.is"
- },
- {
-  "id": "0a019b25b210",
-  "title": "1991",
-  "date": "2027-02-12",
-  "time": "",
-  "venue": "Menningarfélag Akureyrar",
-  "city": "Akureyri",
+  "venue": "Háskólabíó",
+  "city": "Reykjavík",
   "category": "tónlist",
-  "url": "https://tix.is/event/22626/1991",
-  "blurb": "1991",
+  "url": "https://tix.is/event/22356/rumours-50-ara",
+  "blurb": "Rumours 50 ára",
   "source": "Tix.is"
  },
  {
@@ -1932,37 +2004,13 @@
   "source": "Menningarfélag Akureyrar"
  },
  {
-  "id": "518e3555b861",
-  "title": "1991",
-  "date": "2027-02-13",
-  "time": "",
-  "venue": "Háskólabíó",
-  "city": "Reykjavík",
-  "category": "annað",
-  "url": "https://tix.is/event/22604/1991",
-  "blurb": "1991.",
-  "source": "Tix.is"
- },
- {
-  "id": "9a1bb36c5f4a",
-  "title": "Rumours 50 ára",
-  "date": "2027-02-13",
-  "time": "",
-  "venue": "Háskólabíó",
-  "city": "Reykjavík",
-  "category": "tónlist",
-  "url": "https://tix.is/event/22793/aramotaball-i-hlegardi",
-  "blurb": "Fagnað er 50 ára afmæli plötunnar Rumours í Háskólabíói.",
-  "source": "Tix.is"
- },
- {
   "id": "f42fd1c14fd6",
   "title": "MAMMA MIA PARTY Vol 2",
   "date": "2027-02-20",
   "time": "",
-  "venue": "Sviðið, Selfossi",
+  "venue": "Sviðið",
   "city": "Selfoss",
-  "category": "djamm",
+  "category": "tónlist",
   "url": "https://tix.is/event/22792/mamma-mia-party-vol-2",
   "blurb": "MAMMA MIA PARTY Vol 2",
   "source": "Tix.is"
@@ -1986,7 +2034,7 @@
   "time": "",
   "venue": "Norðurland",
   "city": "Norðurland",
-  "category": "annað",
+  "category": "list",
   "url": "https://www.northiceland.is/en/travel-info/events/stefnumot-vid-fortidina",
   "blurb": "A rendezvous with the past.",
   "source": "Markaðsstofa Norðurlands"
@@ -1999,9 +2047,21 @@
   "venue": "Mývatn",
   "city": "Norðurland",
   "category": "list",
-  "url": "https://www.northiceland.is/en/travel-info/events",
-  "blurb": "Mývatn Winter Festival.",
+  "url": "https://www.northiceland.is/en/travel-info/events/myvatn-winter-festival",
+  "blurb": "Mývatn Winter Festival",
   "source": "Markaðsstofa Norðurlands"
+ },
+ {
+  "id": "f3295863610e",
+  "title": "Nýdönsk",
+  "date": "2027-02-27",
+  "time": "",
+  "venue": "Hljómahöll",
+  "city": "Reykjanesbær",
+  "category": "tónlist",
+  "url": "https://tix.is/event/22190/nydonsk",
+  "blurb": "Nýdönsk í Hljómahöll.",
+  "source": "Tix.is"
  },
  {
   "id": "2a23ddba6476",
@@ -2048,7 +2108,7 @@
   "city": "Reykjavík",
   "category": "annað",
   "url": "https://tix.is/event/22789/vangaveltur-med-andra-ivars",
-  "blurb": "Vangaveltur með Andra Ívars.",
+  "blurb": "Vangaveltur með Andra Ívars",
   "source": "Tix.is"
  },
  {
@@ -2071,8 +2131,8 @@
   "venue": "Háskólabíó",
   "city": "Reykjavík",
   "category": "tónlist",
-  "url": "https://tix.is/event/22730/elo-heidurstonleikar",
-  "blurb": "Heiðurstónleikar fyrir Creedence Clearwater Revival í Háskólabíói.",
+  "url": "https://tix.is/is/reedence-clearwater-revival-heidurstonleikar",
+  "blurb": "Creedence Clearwater Revival Heiðurstónleikar",
   "source": "Tix.is"
  },
  {
@@ -2088,6 +2148,18 @@
   "source": "Menningarfélag Akureyrar"
  },
  {
+  "id": "617254e3bf12",
+  "title": "Daníel Ágúst | Af fingrum fram",
+  "date": "2027-03-11",
+  "time": "",
+  "venue": "Salurinn",
+  "city": "Kópavogur",
+  "category": "tónlist",
+  "url": "https://tix.is/event/21675/daniel-agust-af-fingrum-fram",
+  "blurb": "Daníel Ágúst | Af fingrum fram í Salnum.",
+  "source": "Tix.is"
+ },
+ {
   "id": "511f31cb93bd",
   "title": "Bestu lög Whitney Houston og Celine Dion",
   "date": "2027-03-12",
@@ -2098,30 +2170,6 @@
   "url": "https://menningarfelag.is/vidburdir/bestu-log-whitney-houston-og-celine-dion/",
   "blurb": "Bestu lög Whitney Houston og Celine Dion",
   "source": "Menningarfélag Akureyrar"
- },
- {
-  "id": "8b622f9f315b",
-  "title": "Creedence Clearwater Revival Heiðurstónleikar",
-  "date": "2027-03-19",
-  "time": "",
-  "venue": "Menningarfélag Akureyrar",
-  "city": "Akureyri",
-  "category": "tónlist",
-  "url": "https://tix.is/event/22699/creedence-clearwater-revival-heidurstonleikar",
-  "blurb": "Creedence Clearwater Revival Heiðurstónleikar",
-  "source": "Tix.is"
- },
- {
-  "id": "67bcf8f9a8ef",
-  "title": "Forsala Aftur á dansgólfið",
-  "date": "2027-03-20",
-  "time": "",
-  "venue": "Tónabíó",
-  "city": "Reykjavík",
-  "category": "tónlist",
-  "url": "https://tix.is/event/22747/aftur-a-dansgolfid",
-  "blurb": "Forsala Aftur á dansgólfið",
-  "source": "Tix.is"
  },
  {
   "id": "0a3db0dc0a14",
@@ -2168,7 +2216,7 @@
   "city": "Kópavogur",
   "category": "tónlist",
   "url": "https://tix.is/event/22761/gudrun-gunnars-syngjandi-i-45-ar",
-  "blurb": "Guðrún Gunnars - Syngjandi í 45 ár.",
+  "blurb": "Guðrún Gunnars fagnar 45 árum í Salnum.",
   "source": "Tix.is"
  },
  {
@@ -2203,8 +2251,8 @@
   "venue": "Borgarleikhúsið",
   "city": "Reykjavík",
   "category": "leikhús",
-  "url": "https://tix.is/event/22763/malte-marten-trio-live-in-reykjavik",
-  "blurb": "Söngleikurinn Urinetown.",
+  "url": "https://tix.is/event/22767/songleikurinn-urinetown",
+  "blurb": "Söngleikurinn Urinetown í Borgarleikhúsinu.",
   "source": "Tix.is"
  },
  {
@@ -2218,29 +2266,5 @@
   "url": "https://menningarfelag.is/vidburdir/urta/",
   "blurb": "LESA MEIRA Urta söguljóð",
   "source": "Menningarfélag Akureyrar"
- },
- {
-  "id": "9201dd2df373",
-  "title": "Fáir eftir Vitringarnir 3 - 2026",
-  "date": "2027-04-21",
-  "time": "",
-  "venue": "Harpa",
-  "city": "Reykjavík",
-  "category": "leikhús",
-  "url": "https://tix.is/event/21580/vitringarnir-3-2026",
-  "blurb": "Fáir eftir Vitringarnir 3 - 2026",
-  "source": "Tix.is"
- },
- {
-  "id": "90ac23a8198f",
-  "title": "Mannakorn í Háskólabíó",
-  "date": "2027-04-21",
-  "time": "",
-  "venue": "Háskólabíó",
-  "city": "Reykjavík",
-  "category": "tónlist",
-  "url": "https://tix.is/event/22722/mannakorn-i-haskolabio",
-  "blurb": "Mannakorn í Háskólabíó",
-  "source": "Tix.is"
  }
 ]
