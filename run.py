@@ -28,7 +28,13 @@ SOURCES = [
     ("Borgarleikhúsið", "https://www.borgarleikhus.is/syningar"),
     ("Þjóðleikhúsið", "https://www.leikhusid.is/syningar"),
     ("Menningarfélag Akureyrar", "https://menningarfelag.is/vidburdir/"),
-    ("Sinfóníuhljómsveit Íslands", "https://www.sinfonia.is/tonleikar"),
+    ("Markaðsstofa Norðurlands", "https://www.northiceland.is/en/travel-info/events"),
+    ("Markaðsstofa Austurlands", "https://www.east.is/en/experiences/events"),
+    ("Markaðsstofa Vesturlands", "https://www.west.is/en/events-in-west-iceland"),
+    ("Markaðsstofa Suðurlands", "https://www.south.is/en/experiences/culture-heritage/events"),
+    ("Markaðsstofa Reykjaness", "https://www.visitreykjanes.is/en/experiences/events"),
+    ("Visit Vestmannaeyjar", "https://www.visitvestmannaeyjar.is/events"),
+    ("Hafnarborg", "https://www.hafnarborg.is"),
     ("Tix.is", "https://tix.is/is/"),
     ("Reykjavíkurborg", "https://reykjavik.is/vidburdir"),
 ]
@@ -39,7 +45,7 @@ PROMPT = """Í dag er {today}. Textabrot af viðburðasíðu ({source}); tenglar
 Dragðu út viðburði á Íslandi sem hefjast {today} eða síðar (ekki fastan opnunartíma). Fyrir hvern:
 title (íslenskt, upprunalegt nafn verks), date (YYYY-MM-DD), time (HH:MM eða ""), venue, city,
 category (einn af: {cats}), url (nákvæmlega úr textanum), blurb (ein létt og jákvæð íslensk setning, hámark 140 stafir, aðeins úr textanum).
-Búðu ekkert til. Skilaðu JSON-lista, [] ef ekkert.
+Ef bær kemur ekki fram, láttu city vera landshluta heimildarinnar (t.d. Norðurland). Búðu ekkert til. Skilaðu JSON-lista, [] ef ekkert.
 
 {text}
 """
