@@ -34,6 +34,14 @@ SOURCES = [
     ("Markaðsstofa Suðurlands", "https://www.south.is/en/experiences/culture-heritage/events"),
     ("Markaðsstofa Reykjaness", "https://www.visitreykjanes.is/en/experiences/events"),
     ("Visit Vestmannaeyjar", "https://www.visitvestmannaeyjar.is/events"),
+    ("Fjarðabyggð (Austurland)", "https://www.fjardabyggd.is/vidburdir"),
+    ("Fljótsdalshérað, Egilsstaðir (Austurland)", "https://www.fljotsdalsherad.is/is/mannlif/vidburdir"),
+    ("Akraneskaupstaður (Vesturland)", "https://www.akranes.is/is/dagatal/naestu-vidburdir"),
+    ("Stykkishólmur (Vesturland)", "https://www.stykkisholmur.is/is/mannlif/afthreying/vidburdadagatal"),
+    ("Grundarfjörður (Vesturland)", "https://www.grundarfjordur.is/is/mannlif/ad-bua-i-grundarfirdi/vidburdir"),
+    ("Snæfellsbær (Vesturland)", "https://www.snb.is/is/mannlif/vidburdir/vidburdadagatal"),
+    ("Ísafjarðarbær (Vestfirðir)", "https://www.isafjordur.is/is/vidburdir"),
+    ("Dalvíkurbyggð (Norðurland)", "https://www.dalvikurbyggd.is/mannlif-og-fritimi/vidburdir"),
     ("Hafnarborg", "https://www.hafnarborg.is"),
     ("Tix.is", "https://tix.is/is/"),
     ("Reykjavíkurborg", "https://reykjavik.is/vidburdir"),
@@ -45,7 +53,7 @@ PROMPT = """Í dag er {today}. Textabrot af viðburðasíðu ({source}); tenglar
 Dragðu út viðburði á Íslandi sem hefjast {today} eða síðar (ekki fastan opnunartíma). Fyrir hvern:
 title (íslenskt, upprunalegt nafn verks), date (YYYY-MM-DD), time (HH:MM eða ""), venue, city,
 category (einn af: {cats}), url (nákvæmlega úr textanum), blurb (ein létt og jákvæð íslensk setning, hámark 140 stafir, aðeins úr textanum).
-Ef bær kemur ekki fram, láttu city vera landshluta heimildarinnar (t.d. Norðurland). Búðu ekkert til. Skilaðu JSON-lista, [] ef ekkert.
+Ef bær kemur ekki fram, láttu city vera landshluta heimildarinnar (t.d. Norðurland). Slepptu fundum sveitarstjórna og nefnda. Búðu ekkert til. Skilaðu JSON-lista, [] ef ekkert.
 
 {text}
 """
