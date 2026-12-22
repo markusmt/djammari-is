@@ -170,7 +170,7 @@ def collect(today: date):
         by_source.setdefault(ev["source"], []).append(ev)
     start = time.time()
     for name, url in SOURCES:
-        if time.time() - start > 12 * 60:
+        if time.time() - start > 10 * 60:
             print(f"[viðvörun] tímamörk, sleppi {name} þar til næst", file=sys.stderr)
             continue
         try:
@@ -185,6 +185,9 @@ def collect(today: date):
             continue
         evs, ok = {}, True
         for part in chunks(text):
+            if time.time() - start > 10 * 60:
+                ok = False
+                break
             out = gemini(PROMPT.format(today=today.isoformat(), source=name, url=url, cats=", ".join(CATEGORIES), text=part))
             if not isinstance(out, list):
                 ok = False
