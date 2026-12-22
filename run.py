@@ -70,7 +70,7 @@ CHUNK = 900
 REGIONS = {
     "Höfuðborgarsvæðið": ["höfuðborgarsvæð", "reykjavík", "kópavog", "hafnarfj", "garðab", "mosfells", "seltjarnarn", "álftanes", "kjós"],
     "Suðurnes": ["reykjanes", "keflavík", "njarðvík", "grindav", "sandgerð", "garð", "vogar"],
-    "Suðurland": ["selfoss", "hveragerð", "vestmannaey", "hella", "hvolsv", "höfn", "vík", "þorlákshöfn", "flúðir", "laugarvatn", "árborg", "eyrarbakk", "stokkseyr", "skaftafell", "kirkjubæjarkl"],
+    "Suðurland": ["selfoss", "hveragerð", "vestmannaey", "hella", "hvolsv", "höfn", "vík í mýrdal", "þorlákshöfn", "flúðir", "laugarvatn", "árborg", "eyrarbakk", "stokkseyr", "skaftafell", "kirkjubæjarkl"],
     "Vesturland": ["akranes", "borgarnes", "stykkishólm", "grundarfj", "ólafsvík", "búðardal", "reykholt", "hellissand", "snæfellsnes"],
     "Vestfirðir": ["ísafj", "bolungar", "patreksfj", "flateyri", "þingeyri", "súðavík", "hólmavík", "bíldudal"],
     "Norðurland": ["akureyri", "dalvík", "húsavík", "siglufj", "sauðárkrók", "blönduós", "mývatn", "ólafsfj", "hvammstang", "laugar", "grenivík", "skagaströnd", "hofsós", "fjallabyggð", "varmahlíð"],
@@ -78,13 +78,22 @@ REGIONS = {
 }
 
 
+# Sértæk heiti sem lenda annars á röngu svæði vegna orðabúta (t.d. "vík" í Dalvík)
+SPECIFIC = {"dalvík": "Norðurland", "breiðdalsvík": "Austurland", "snæfellsb": "Vesturland",
+            "fjarðabyggð": "Austurland", "fljótsdalshérað": "Austurland", "múlaþing": "Austurland",
+            "ísafjarðarbæ": "Vestfirðir", "stykkishólm": "Vesturland", "akranes": "Vesturland"}
+
+
 def region(city: str) -> str:
     c = city.lower()
     for name in REGIONS:
         if c == name.lower() or c == name.lower().replace("ð", "ð"):
             return name
-    if c.startswith("höfn"):
+    if c.startswith("höfn") or c == "vík" or c.startswith("vík "):
         return "Suðurland"
+    for k, name in SPECIFIC.items():
+        if k in c:
+            return name
     for name, keys in REGIONS.items():
         if any(k in c for k in keys):
             return name
