@@ -52,7 +52,7 @@ Ef bær kemur ekki fram, láttu city vera landshluta heimildarinnar (t.d. Norðu
 CHUNK = 900
 
 REGIONS = {
-    "Höfuðborgarsvæðið": ["reykjavík", "kópavog", "hafnarfj", "garðab", "mosfells", "seltjarnarn", "álftanes", "kjós"],
+    "Höfuðborgarsvæðið": ["höfuðborgarsvæð", "reykjavík", "kópavog", "hafnarfj", "garðab", "mosfells", "seltjarnarn", "álftanes", "kjós"],
     "Suðurnes": ["reykjanes", "keflavík", "njarðvík", "grindav", "sandgerð", "garð", "vogar"],
     "Suðurland": ["selfoss", "hveragerð", "vestmannaey", "hella", "hvolsv", "höfn", "vík", "þorlákshöfn", "flúðir", "laugarvatn", "árborg", "eyrarbakk", "stokkseyr", "skaftafell", "kirkjubæjarkl"],
     "Vesturland": ["akranes", "borgarnes", "stykkishólm", "grundarfj", "ólafsvík", "búðardal", "reykholt", "hellissand", "snæfellsnes"],
@@ -64,6 +64,9 @@ REGIONS = {
 
 def region(city: str) -> str:
     c = city.lower()
+    for name in REGIONS:
+        if c == name.lower() or c == name.lower().replace("ð", "ð"):
+            return name
     if c.startswith("höfn"):
         return "Suðurland"
     for name, keys in REGIONS.items():
