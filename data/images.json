@@ -1,8 +1,8 @@
 {
 "https://reykjavik.is/borginokkar/vidburdir": "",
 "https://www.harpa.is/en/events/19354": "https://cdn.sanity.io/images/ieq3wokz/production/6cd016978504915898904d96f81c133d042a102f-1920x1080.png?w=1200&q=80&fm=jpg&fit=max",
-"https://www.harpa.is/en/events/21580": "https://cdn.sanity.io/images/ieq3wokz/production/24d102b08eab4801eb63642a035614c9cfa00d24-1920x1080.jpg?w=1200&q=80&fm=jpg&fit=max",
 "https://www.harpa.is/en/events/22260": "https://cdn.sanity.io/images/ieq3wokz/production/178567aa83f0ab5933241d5475eba7b1aade8646-1921x1081.png?w=1200&q=80&fm=jpg&fit=max",
+"https://www.harpa.is/en/events/21580": "https://cdn.sanity.io/images/ieq3wokz/production/24d102b08eab4801eb63642a035614c9cfa00d24-1920x1080.jpg?w=1200&q=80&fm=jpg&fit=max",
 "https://www.borgarleikhus.is/syningar/27": "https://cdn.sanity.io/images/a014i689/production/974b0b90ca89e7a254efc2b099ad441367cd42c4-2400x1600.png?rect=0,170,2400,1260&w=1200&h=630&q=80&fit=crop&auto=format",
 "https://www.borgarleikhus.is/syningar/album": "https://cdn.sanity.io/images/a014i689/production/74888ae92f140d4328c2c5b338c5bd5d4aa966ed-708x1001.jpg?rect=0,315,708,372&w=1200&h=630&q=80&fit=crop&auto=format",
 "https://www.borgarleikhus.is/syningar/djoflar": "https://cdn.sanity.io/images/a014i689/production/c33de998c64e782528e49b4751e680cef6269444-2250x1600.png?rect=0,210,2250,1181&w=1200&h=630&q=80&fit=crop&auto=format",
@@ -22,5 +22,21 @@
 "https://www.borgarleikhus.is/syningar/moulin-rouge-soengleikurinn": "https://cdn.sanity.io/images/a014i689/production/3061c276309ba8d2f7bb009c772fcca8180b4a47-3840x2160.jpg?rect=0,72,3840,2016&w=1200&h=630&q=80&fit=crop&auto=format",
 "https://tix.is/event/22682/mozart-vid-kertaljos-i-fimm-kirkjum-17-22-des": "https://cdn.tixly.com/is/tix/EventImages/Event_22682.jpg?cacheKey=1795776297",
 "https://www.fljotsdalsherad.is/is/mannlif/vidburdir": "https://www.mulathing.is/static/sitemap/lg/b2f74296d4e68743f59ea4278a1f474f-mulathing-1200-630-px.png?v=1797948078",
-"https://leikhusid.is/operan-forsida/opnunarvidburdur-operunnar/": "https://leikhusid.is/wp-content/uploads/2026/06/undur_sou_stjornu_grunnmynd-scaled-e1789491317150.png"
+"https://leikhusid.is/operan-forsida/opnunarvidburdur-operunnar/": "https://leikhusid.is/wp-content/uploads/2026/06/undur_sou_stjornu_grunnmynd-scaled-e1789491317150.png",
+"https://www.borgarleikhus.is/syningar/petur-og-kotturinn-brandur": "https://cdn.sanity.io/images/a014i689/production/9c252cb0a40be162346d8e80b433f328c866e42a-2250x1600.png?rect=0,210,2250,1181&w=1200&h=630&q=80&fit=crop&auto=format",
+"https://www.borgarleikhus.is/sex-ed": "",
+"https://www.borgarleikhus.is/syningar/svikasogur": "https://cdn.sanity.io/images/a014i689/production/d8accd150e2f5eb8baa149cd5975689ff4876e34-1667x1250.png?rect=0,188,1667,875&w=1200&h=630&q=80&fit=crop&auto=format",
+"https://www.borgarleikhus.is/syningar/toi-toi-leikhusveisla-i-130-ar": "https://cdn.sanity.io/images/a014i689/production/b68b0d6a7e508ca3e3a575a39cb0790c7d05eb6a-2250x1600.jpg?rect=0,210,2250,1181&w=1200&h=630&q=80&fit=crop&auto=format",
+"https://tix.is/event/22741/trudarnir-thrir-kynna-einu-sinni-var-jolasaga": "https://cdn.tixly.com/is/tix/EventImages/Event_22741.jpg?cacheKey=1796315449",
+"https://www.borgarleikhus.is/syningar/undirdjupin": "https://cdn.sanity.io/images/a014i689/production/8a79192d81ba2d0bb6d86daa6f8e2780fd60921a-1600x1200.png?rect=0,180,1600,840&w=1200&h=630&q=80&fit=crop&auto=format",
+"https://hafnarborg.is/syning/vatnsins-streymi/": "https://hafnarborg.is/wp-content/uploads/2026/10/Hafnarborg-2026-Beili-Liu-feature-scaled.jpg",
+"https://tix.is/event/22793/aramotaball-i-hlegardi": "https://cdn.tixly.com/is/tix/EventImages/Event_22793.jpg?cacheKey=1797691379",
+"https://www.borgarleikhus.is/syningar/arin": "https://cdn.sanity.io/images/a014i689/production/1a3484329e5b344e7a3563b42b9a4acabaefed00-2400x1600.png?rect=0,170,2400,1260&w=1200&h=630&q=80&fit=crop&auto=format",
+"https://tix.is/event/22341/aevintyri-i-jolaskogi": "https://cdn.tixly.com/is/tix/EventImages/Event_22341.jpg?cacheKey=1797943648",
+"https://www.borgarleikhus.is/syningar/obaerilegur-lettleiki-knattspyrnunnar": "https://cdn.sanity.io/images/a014i689/production/828c4da3f3dca7a2486605082b5cf3b1935cd1d1-3335x1043.jpg?rect=675,0,1987,1043&w=1200&h=630&q=80&fit=crop&auto=format",
+"https://www.borgarleikhus.is/syningar/thegar-troelli-stal-jolunum": "https://cdn.sanity.io/images/a014i689/production/02f62c3e4841ad6b7ad17b6c03f116880180ba94-1000x600.png?rect=0,38,1000,525&w=1200&h=630&q=80&fit=crop&auto=format",
+"https://www.harpa.is/en/events/22773": "https://cdn.sanity.io/images/ieq3wokz/production/c38d1f8f6f0a7236fb3b44d7a32f8672ec5e1cca-1920x1080.jpg?w=1200&q=80&fm=jpg&fit=max",
+"https://www.northiceland.is/en/travel-info/events/adventuaevintyri-a-akureyri-1": "https://www.northiceland.is/static/calendar/images/lg/submit_1786700884.jpg?v=1797943890",
+"https://tix.is/event/22418/elly-vilhjalms-stortonleikar-milli-jola-og-nyars": "https://cdn.tixly.com/is/tix/EventImages/Event_22418.jpg?cacheKey=1797430836",
+"https://www.isafjordur.is/is/vidburdir/fridargangan-isafirdi-2026": "https://www.isafjardarbaer.is/static/calendar/images/lg/skjamynd-2026-12-22-1349232476.png?v=1797947653"
 }
