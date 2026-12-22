@@ -26,6 +26,7 @@ HORIZON_DAYS = int(os.environ.get("HORIZON_DAYS", "120"))
 MODELS = [os.environ.get("GEMINI_MODEL", "gemini-3.1-flash-lite"), "gemini-flash-lite-latest", "gemini-flash-latest"]
 API_KEY = os.environ.get("GEMINI_API_KEY", "")
 T0 = time.time()
+QUOTA = {"fails": 0}
 UA = "Mozilla/5.0 (compatible; djammari.is-bot/1.0)"
 MAX_CHARS = 14000
 
@@ -116,7 +117,7 @@ def gemini(prompt: str):
         "generationConfig": {"responseMimeType": "application/json", "temperature": 0.3},
     }).encode()
     for attempt in range(6):
-        if time.time() - T0 > 14 * 60:
+        if time.time() - T0 > 14 * 60 or QUOTA["fails"] >= 6:
             return None
         model = MODELS[attempt % len(MODELS)]
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
@@ -126,8 +127,10 @@ def gemini(prompt: str):
             )
             with urllib.request.urlopen(req, timeout=60) as r:
                 resp = json.load(r)
+            QUOTA["fails"] = 0
             return json.loads(resp["candidates"][0]["content"]["parts"][0]["text"])
         except Exception as e:
+            QUOTA["fails"] = QUOTA["fails"] + 1 if "429" in str(e) else 0
             print(f"[viðvörun] gemini ({model}): {e}", file=sys.stderr)
             time.sleep(3 * (attempt + 1))
     return None
