@@ -129,7 +129,12 @@ def event_id(title: str, day: str) -> str:
     return hashlib.sha1(f"{title.lower()}|{day}".encode()).hexdigest()[:12]
 
 
+NOT_FUN = re.compile(r"(bæjarstjórn|sveitarstjórn|byggðaráð|fundur\b|fundir\b|nefnd|ráðsfund|aðalfund|ársfund|þing\b)", re.I)
+
+
 def valid(ev: dict, base: str, today: date, horizon: date):
+    if NOT_FUN.search(str(ev.get("title", ""))):
+        return None
     try:
         day = date.fromisoformat(ev["date"])
     except Exception:
@@ -306,7 +311,7 @@ ds.forEach(function(d){{var n=d.nextElementSibling,v=false;while(n&&n.tagName===
 def main():
     EVENTS.parent.mkdir(exist_ok=True)
     today = datetime.now(timezone(timedelta(0))).date()
-    events = collect(today)
+    events = [e for e in collect(today) if not NOT_FUN.search(e["title"])]
     render(events, today)
     print(f"{len(events)} viðburðir samtals")
 
