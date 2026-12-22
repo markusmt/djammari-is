@@ -168,7 +168,11 @@ def collect(today: date):
     by_source = {}
     for ev in old:
         by_source.setdefault(ev["source"], []).append(ev)
+    start = time.time()
     for name, url in SOURCES:
+        if time.time() - start > 12 * 60:
+            print(f"[viðvörun] tímamörk, sleppi {name} þar til næst", file=sys.stderr)
+            continue
         try:
             text = fetch_text(url)[:MAX_CHARS]
         except Exception as e:
